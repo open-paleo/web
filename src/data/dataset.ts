@@ -4,6 +4,7 @@
 
 export type {
     Appearance,
+    CitedForm,
     Clade,
     CladeRanks,
     Completeness,

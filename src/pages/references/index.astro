@@ -2,7 +2,7 @@
 import LetterJumpList from "../../components/LetterJumpList.astro";
 import Prose from "../../components/Prose.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { formatShortCitation } from "../../data/format.ts";
+import { formatCitedForms, formatShortCitation } from "../../data/format.ts";
 import { createLetterAnchor, getReferenceIndexName, groupByLetter } from "../../data/indexes.ts";
 import { getSiteData } from "../../data/site-data.ts";
 import { createPagePath } from "../../data/urls.ts";
@@ -44,7 +44,7 @@ for (const group of groups)
                 <h2 id={createLetterAnchor(group.letter)}>{group.letter}</h2>
                 <ul class="reference-index">
                     {group.entries.map((entry) => (
-                        <li id={"reference-" + entry.slug} data-authors={entry.reference.authors ?? ""}>
+                        <li id={"reference-" + entry.slug} data-authors={entry.reference.authors ?? ""} data-cited-as={formatCitedForms(entry.reference).join(" ")}>
                             <a href={createPagePath(baseUrl, "reference", entry.slug)}>{formatShortCitation(entry.reference)}</a>
                             {entry.reference.title && <span class="reference-title"><Prose text={entry.reference.title} /></span>}
                         </li>
@@ -70,8 +70,8 @@ for (const group of groups)
     let findNames: Array<PreparedSuggestion> = [];
 
     /**
-     * Read the references from the list on the page: each citation, found by its authors and the
-     * words of its title as well.
+     * Read the references from the list on the page: each citation, found by its authors, the
+     * other forms works cite it in, and the words of its title as well.
      *
      * @returns The references, as suggestions whose path is their list item's id.
      */
@@ -85,7 +85,7 @@ for (const group of groups)
             const title = item.querySelector(".reference-title")?.textContent?.trim() ?? "";
 
             titleById.set(item.id, title);
-            suggestions.push({ name: citation, kind: "reference", path: item.id, synonymOf: "", authority: "", keywords: (item.dataset.authors ?? "") + " " + title });
+            suggestions.push({ name: citation, kind: "reference", path: item.id, synonymOf: "", authority: "", keywords: (item.dataset.authors ?? "") + " " + (item.dataset.citedAs ?? "") + " " + title });
         }
 
         return prepareSuggestions(suggestions);

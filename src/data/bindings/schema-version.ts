@@ -3,7 +3,7 @@
 /**
  * Output schema version that open-paleo.d.ts describes.
  */
-export const bindingsSchemaVersion = "0.4.8";
+export const bindingsSchemaVersion = "0.4.9";
 
 /**
  * Glossary schema version that glossary.d.ts describes.

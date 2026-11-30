@@ -149,6 +149,31 @@ export function formatShortCitation(reference: Reference): string
 }
 
 /**
+ * Format the other forms in which published works cite a reference, each as a short citation
+ * like formatShortCitation()'s: "Kocsis et al. (2014)" for a work keyed 2013. A form's author
+ * stands alone, as such citations give it ("Ratkevitch (1998)", "Miolano (1983)" for Casamiquela
+ * and Miolano); a form's title follows in quotes.
+ *
+ * @param reference - The reference.
+ * @returns One citation per form, in the dataset's order; none when it has no other forms.
+ */
+export function formatCitedForms(reference: Reference): Array<string>
+{
+    const citations = new Array<string>();
+
+    for (const form of reference.also_cited_as ?? [])
+    {
+        const names = form.author ?? formatAuthorNames(reference.authors ?? reference.id);
+        const year = form.year ?? reference.year;
+        const citation = year === undefined ? names : names + " (" + year + ")";
+
+        citations.push(form.title ? citation + ", “" + form.title + "”" : citation);
+    }
+
+    return citations;
+}
+
+/**
  * Format a decimal for display: up to two decimal places, trailing zeros dropped, thousands
  * separated.
  *

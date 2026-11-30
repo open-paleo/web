@@ -4,6 +4,16 @@ The site is published continuously from `main`, so changes are grouped by the da
 live, newest first. Add to today's section, creating it if needed. The data the site shows has
 its own changelog in [open-paleo/data](https://github.com/open-paleo/data).
 
+## 2026-11-29
+
+### Added
+
+- Reference pages list the other forms published works cite a work in, under "Also cited as":
+  another year ("Kocsis et al. (2014)" for a work from 2013), a transliterated or single
+  author's name ("Ratkevitch (1998)"), or a chapter's title. The References page's find field
+  and the site's search find a work by those forms too. The site follows schema 0.4.9 of the
+  dataset, which added them
+
 ## 2026-11-26
 
 ### Changed

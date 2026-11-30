@@ -8,7 +8,7 @@ import PageSection from "../../components/PageSection.astro";
 import Prose from "../../components/Prose.astro";
 import RecordMain from "../../components/RecordMain.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { capitalizeFirstLetter, createCitationParts, describeWorkKind, formatShortCitation } from "../../data/format.ts";
+import { capitalizeFirstLetter, createCitationParts, describeWorkKind, formatCitedForms, formatShortCitation } from "../../data/format.ts";
 import type { Citation as CitationRecord, ReferenceEntry } from "../../data/site-data.ts";
 import { getSiteData } from "../../data/site-data.ts";
 
@@ -91,6 +91,8 @@ for (const citation of entry.citations)
 
 const citingCount = entry.citations.length;
 const citingPages = citingCount === 1 ? "1 page" : citingCount + " pages";
+// Other forms published works cite it in, such as another year or a transliterated name.
+const citedForms = formatCitedForms(reference).join("; ");
 // "Tyrannosaurus and other Cretaceous carnivorous dinosaurs, a journal article by Osborn (1905)."
 const byline = (workKind ? "a " + workKind.charAt(0).toLowerCase() + workKind.slice(1) + " " : "") + "by " + shortCitation;
 const pageDescription = (parts.title ? parts.title + ", " + byline : capitalizeFirstLetter(byline)) + ". We cite it on " + citingPages + " of Open Paleo.";
@@ -130,6 +132,12 @@ const pageDescription = (parts.title ? parts.title + ", " + byline : capitalizeF
                 <dd class="figures">{citingPages}</dd>
                 <dt>Citation key</dt>
                 <dd class="break-anywhere">{entry.id}</dd>
+                {citedForms !== "" && (
+                    <>
+                        <dt>Also cited as</dt>
+                        <dd>{citedForms}</dd>
+                    </>
+                )}
             </FactList>
 
             <PageSection title="Citation">

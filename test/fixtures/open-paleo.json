@@ -1,18 +1,18 @@
 {
   "_metadata": {
     "attribution": "Open Paleo contributors",
-    "built_at": "2026-11-26T00:49:31.258Z",
+    "built_at": "2026-11-29T23:16:44.107Z",
     "clade_count": 45,
-    "commit": "13f11e6cc347fcfdf6804f0984df428d8567c278",
-    "genus_count": 14,
+    "commit": "84ff669da89f8907495caa2151b6fa178c0dded0",
+    "genus_count": 15,
     "license": "CC-BY-4.0",
     "paleogeography": {
       "model": "GOLONKA",
       "citation": "Wright, N.; Zahirovic, S.; Müller, R. D.; Seton, M. (2013). Towards community-driven paleogeographic reconstructions: integrating open-access paleogeographic and paleobiology data with plate tectonics. Biogeosciences 10(3): 1529-1541. doi:10.5194/bg-10-1529-2013",
       "license": "CC-BY-3.0-AU"
     },
-    "schema_version": "0.4.8",
-    "version": "2026.11.26"
+    "schema_version": "0.4.9",
+    "version": "2026.11.29.3"
   },
   "timescale": {
     "chart": "ICS International Chronostratigraphic Chart v2024/12",
@@ -954,7 +954,7 @@
           "notes": "Distinguished the skull of Camarasaurus from that of Diplodocus by its abbreviated face and spoon-shaped teeth."
         }
       ],
-      "description": "Camarasauromorpha is a clade of macronarian sauropod dinosaurs named by Salgado and colleagues in 1997. Its members lived from the Bathonian stage of the Middle Jurassic to the Maastrichtian stage of the Late Cretaceous in what is now Argentina, China, Brazil and 26 other countries. It includes the clades Camarasauridae and Titanosauriformes. It contains 180 genera, among them Camarasaurus, Alamosaurus and Diamantinasaurus. Its members were quadrupedal herbivores."
+      "description": "Camarasauromorpha is a clade of macronarian sauropod dinosaurs named by Salgado and colleagues in 1997. Its members lived from the Callovian stage of the Middle Jurassic to the Maastrichtian stage of the Late Cretaceous in what is now Argentina, China, Brazil and 26 other countries. It includes the clades Camarasauridae and Titanosauriformes. It contains 180 genera, among them Camarasaurus, Alamosaurus and Diamantinasaurus. Its members were quadrupedal herbivores."
     },
     "Carcharodontosauria": {
       "rank": "unranked",
@@ -1298,7 +1298,7 @@
           "notes": "Recovered Diamantinasauria as the sister group of Titanosauria under both equal and extended implied weighting, with Sarmientosaurus as its earliest-diverging member."
         }
       ],
-      "description": "Diamantinasauria is a clade of somphospondylan sauropod dinosaurs named by Poropat and colleagues in 2021. Its members lived from the Albian stage of the Early Cretaceous to the Turonian stage of the Late Cretaceous in what is now Australia and Argentina. Its genera are Diamantinasaurus, Australotitan, Sarmientosaurus and Savannasaurus. Its members were quadrupedal herbivores. Beeston and colleagues revised it in 2024. Aspects of its classification are disputed."
+      "description": "Diamantinasauria is a clade of somphospondylan sauropod dinosaurs named by Poropat and colleagues in 2021. Its members lived from the Albian stage of the Early Cretaceous to the Campanian stage of the Late Cretaceous in what is now Australia and Argentina. Its genera are Diamantinasaurus, Australotitan, Sarmientosaurus and Savannasaurus. Its members were quadrupedal herbivores. Beeston and colleagues revised it in 2024. Aspects of its classification are disputed."
     },
     "Dinosauria": {
       "rank": "unranked",
@@ -3617,7 +3617,7 @@
           "notes": "Redefined Titanosauriformes as Brachiosaurus, Saltasaurus, their common ancestor and all its descendants, and diagnosed it."
         }
       ],
-      "description": "Titanosauriformes is a clade of camarasauromorph sauropod dinosaurs named by Salgado and colleagues in 1997. Its members lived from the Bathonian stage of the Middle Jurassic to the Maastrichtian stage of the Late Cretaceous in what is now Argentina, China, Brazil and 25 other countries. It includes the clades Somphospondyli and Brachiosauridae. It contains 177 genera, among them Alamosaurus, Diamantinasaurus and Ampelosaurus. Its members were quadrupedal herbivores. Wilson and Sereno revised it in 1998."
+      "description": "Titanosauriformes is a clade of camarasauromorph sauropod dinosaurs named by Salgado and colleagues in 1997. Its members lived from the Callovian stage of the Middle Jurassic to the Maastrichtian stage of the Late Cretaceous in what is now Argentina, China, Brazil and 25 other countries. It includes the clades Somphospondyli and Brachiosauridae. It contains 177 genera, among them Alamosaurus, Diamantinasaurus and Ampelosaurus. Its members were quadrupedal herbivores. Wilson and Sereno revised it in 1998."
     },
     "Tyrannosauridae": {
       "rank": "family",
@@ -5882,6 +5882,158 @@
       "described": 2021,
       "description": "Australotitan is a genus of diamantinasaurian sauropod dinosaur named by Hocknull and colleagues in 2021. It lived during the Cenomanian to Turonian stages of the Late Cretaceous in what is now Australia, in the Winton Formation. Its only species is Australotitan cooperensis. Australotitan was a quadrupedal herbivore estimated at about 24 meters long. A well-known specimen is nicknamed \"George\". Aspects of its classification are disputed."
     },
+    "Chingkankousaurus": {
+      "genus": "Chingkankousaurus",
+      "parent": "Tyrannosauroidea",
+      "pronunciation": {
+        "phonetic": "Jin-gang-kou"
+      },
+      "etymology": "Named after Ch'ing-kang-kou (Wade-Giles romanization; pinyin: Jin-gang-kou, meaning 'diamond port', Chinese: 金刚口), a village in Shandong Province, China, combined with Greek sauros meaning 'lizard'. Full meaning: 'Chingkankou lizard'.",
+      "dispute": {
+        "summary": "Chingkankousaurus fragilis is a nomen dubium based on the posterior part of a single right scapula (IVPP V836) from the Late Cretaceous of Shandong, China. Brusatte and colleagues (2013) upheld its identification as a scapula and placed it within Tyrannosauroidea, more derived than Guanlong and Dilong, but found no autapomorphies or unique character combination to diagnose the specimen. Holtz (2004) had referred it to Tarbosaurus and treated the species as a nomen dubium; Brusatte and colleagues (2013) considered that referral possible but unprovable, retaining the specimen as an indeterminate tyrannosauroid.\n"
+      },
+      "diet": "carnivore",
+      "locomotion": "bipedal",
+      "paleoenvironment": [
+        "fluvial"
+      ],
+      "appearance": {
+        "integument": "unknown"
+      },
+      "identifiers": [
+        {
+          "source": "pbdb",
+          "id": "38577"
+        },
+        {
+          "source": "wikidata",
+          "id": "Q1656664"
+        },
+        {
+          "source": "gbif",
+          "id": "4822624"
+        }
+      ],
+      "species": [
+        {
+          "name": "Chingkankousaurus fragilis",
+          "etymology": "From Latin 'fragilis' meaning 'fragile', referring to the delicate or fragmentary nature of the known fossil material.",
+          "pronunciation": {
+            "phonetic": "fruh-JIL-is"
+          },
+          "status": "nomen dubium",
+          "type_species": true,
+          "period": {
+            "name": [
+              "Late Cretaceous"
+            ],
+            "stage": [
+              "Campanian"
+            ],
+            "from_ma": 83.6,
+            "to_ma": 72.2
+          },
+          "location": {
+            "country": "CN",
+            "locality": "Laiyang",
+            "region": "Shandong",
+            "formation": "Hongtuya",
+            "notes": "The provincial lithostratigraphy (Zhang and Liu, 1996) lists \"Chinkangkousaurus fragivis\" from the Tianqiaotun area of Laiyang in the Hongtuya Formation.\n",
+            "region_code": "CN-SD",
+            "paleocoordinates": {
+              "latitude": 34.0263,
+              "longitude": 114.4673,
+              "latitude_present": 36.3534,
+              "longitude_present": 118.1514,
+              "age_ma": 77.9,
+              "model": "GOLONKA",
+              "model_plate_id": 604,
+              "approximate": true
+            }
+          },
+          "type_specimen": {
+            "specimen_id": [
+              "IVPP V836"
+            ],
+            "specimen_type": "holotype",
+            "institution": "Institute of Vertebrate Paleontology and Paleoanthropology",
+            "material": "Posterior end of a right scapula.",
+            "completeness": "fragmentary"
+          },
+          "erected_in": "young1958a",
+          "described_in": "brusatte2013a",
+          "authors": "Young, C. C.",
+          "described": 1958
+        }
+      ],
+      "references": [
+        {
+          "id": "young1958a",
+          "authors": "Young, C. C.",
+          "year": 1958,
+          "title": "The dinosaurian remains of Laiyang, Shantung",
+          "journal": "Palaeontologia Sinica, New Series C, Whole Number",
+          "volume": "142",
+          "issue": "16",
+          "pages": "1-138",
+          "notes": "Original description of Chingkankousaurus fragilis, based on the scapula IVPP V836."
+        },
+        {
+          "id": "brusatte2013a",
+          "authors": "Brusatte, S. L.; Hone, D. W. E.; Xu, X.",
+          "year": 2013,
+          "title": "Phylogenetic revision of Chingkankousaurus fragilis, a forgotten tyrannosauroid specimen from the Late Cretaceous of China",
+          "book": "Tyrannosaurid Paleobiology",
+          "publisher": "Indiana University Press, Bloomington",
+          "notes": "Phylogenetic revision confirming the holotype as a tyrannosauroid scapula and the species as a nomen dubium lacking diagnostic features."
+        },
+        {
+          "id": "holtz2004b",
+          "authors": "Holtz, T. R.",
+          "year": 2004,
+          "title": "Tyrannosauroidea",
+          "book": "The Dinosauria, Second Edition (Weishampel, D. B.; Dodson, P.; Osmólska, H., eds.)",
+          "publisher": "University of California Press, Berkeley",
+          "pages": "111-136"
+        },
+        {
+          "id": "zhang1996a",
+          "authors": "Zhang, Z. Q.; Liu, M. W. (eds.)",
+          "year": 1996,
+          "title": "山东省岩石地层 [Stratigraphy (Lithostratigraphic) of Shandong Province]",
+          "series": "全国地层多重划分对比研究 [Multiple Classification and Correlation of the Stratigraphy of China]",
+          "volume": "37",
+          "publisher": "China University of Geosciences Press, Wuhan",
+          "also_cited_as": [
+            {
+              "author": "Shandong Bureau of Geology and Mineral Resources"
+            }
+          ]
+        }
+      ],
+      "taxonomy": [
+        "Life",
+        "Animalia",
+        "Chordata",
+        "Vertebrata",
+        "Sarcopterygii",
+        "Tetrapoda",
+        "Reptilia",
+        "Archosauria",
+        "Dinosauria",
+        "Saurischia",
+        "Theropoda",
+        "Neotheropoda",
+        "Averostra",
+        "Tetanurae",
+        "Avetheropoda",
+        "Coelurosauria",
+        "Tyrannosauroidea"
+      ],
+      "authors": "Young, C. C.",
+      "described": 1958,
+      "description": "Chingkankousaurus is a genus of tyrannosauroid theropod dinosaur, now considered a nomen dubium, named by Young in 1958. It lived during the Campanian stage of the Late Cretaceous in what is now China, in the Hongtuya Formation. Its only species is Chingkankousaurus fragilis. It was described from the posterior end of a right scapula. Brusatte and colleagues redescribed it in 2013. Chingkankousaurus was a bipedal carnivore. Aspects of its classification are disputed."
+    },
     "Daspletosaurus": {
       "genus": "Daspletosaurus",
       "parent": "Tyrannosaurinae",
@@ -7477,8 +7629,9 @@
     },
     "West Melbury Marly Chalk": {
       "rank": "formation",
+      "parent": "Grey Chalk",
       "lithology": "soft marly chalk and hard gray limestone in couplets",
-      "description": "The West Melbury Marly Chalk is a formation in Cambridgeshire and Kent, United Kingdom, dated to the Cenomanian stage of the Late Cretaceous. It consists mainly of soft marly chalk and hard gray limestone in couplets. It includes the Cambridge Greensand. Dinosaurs known from it include Acanthopholis, Eucercosaurus, Macrurosaurus and Syngonosaurus.",
+      "description": "The West Melbury Marly Chalk is a formation of the Grey Chalk in Cambridgeshire and Kent, United Kingdom, dated to the Cenomanian stage of the Late Cretaceous. It consists mainly of soft marly chalk and hard gray limestone in couplets. It includes the Cambridge Greensand. Dinosaurs known from it include Acanthopholis, Eucercosaurus, Macrurosaurus and Syngonosaurus.",
       "period": {
         "name": [
           "Late Cretaceous"
@@ -7646,6 +7799,11 @@
           "id": "casamiquela1983a",
           "authors": "Casamiquela, R. M.; Miolano, A. O.",
           "year": 1983,
+          "also_cited_as": [
+            {
+              "author": "Miolano"
+            }
+          ],
           "title": "Hallazgo de vertebrados en la Sierra de los Morados en Talacasto, San Juan [Discovery of vertebrates in the Sierra de los Morados at Talacasto, San Juan]",
           "series": "Publicación Interna",
           "publisher": "Universidad Nacional de San Juan, Facultad de Filosofía, Humanidades y Artes",
@@ -7768,20 +7926,18 @@
       "variants": [
         "Atlantosaurus beds"
       ],
-      "description": "The Morrison Formation is a formation in the United States, dated to the Oxfordian to Berriasian stages of the Late Jurassic and the Early Cretaceous. It is also known as the Atlantosaurus beds. It includes the Brushy Basin Member, the Kenton Member, the Salt Wash Member and the Tidwell Member. Dinosaurs known from it include Allosaurus, Camarasaurus, Diplodocus, Ceratosaurus and 42 other genera.",
+      "description": "The Morrison Formation is a formation in the United States, dated to the Oxfordian to Tithonian stages of the Late Jurassic. It is also known as the Atlantosaurus beds. It includes the Brushy Basin Member, the Kenton Member, the Salt Wash Member and the Tidwell Member. Dinosaurs known from it include Allosaurus, Camarasaurus, Diplodocus, Ceratosaurus and 42 other genera.",
       "period": {
         "name": [
-          "Late Jurassic",
-          "Early Cretaceous"
+          "Late Jurassic"
         ],
         "stage": [
           "Oxfordian",
           "Kimmeridgian",
-          "Tithonian",
-          "Berriasian"
+          "Tithonian"
         ],
         "from_ma": 161.5,
-        "to_ma": 137.05
+        "to_ma": 143.1
       },
       "references": [
         {
@@ -7846,7 +8002,8 @@
           "title": "The age of the Morrison Formation",
           "journal": "Modern Geology",
           "volume": "22",
-          "pages": "235-260"
+          "pages": "235-260",
+          "notes": "Dates the formation by argon on sanidine from about 155 to 148 Ma and concludes that it \"is entirely Late Jurassic in age\", its deposition having \"ended before the end of the Jurassic\".\n"
         },
         {
           "id": "miall2008a",
@@ -7856,7 +8013,8 @@
           "book": "The Sedimentary Basins of the United States and Canada (Miall, A. D., ed.), Sedimentary Basins of the World 5",
           "publisher": "Elsevier, Amsterdam",
           "pages": "329-362",
-          "doi": "10.1016/S1874-5997(08)00009-9"
+          "doi": "10.1016/S1874-5997(08)00009-9",
+          "notes": "Says that the clastic wedge \"constituting the Morrison and Kootenay formations, continued into the Berriasian\", for the two formations together and citing other works, while calling the Morrison \"Upper Jurassic (Oxfordian–Tithonian)\" in the same chapter.\n"
         },
         {
           "id": "marsh1877c",
@@ -8312,7 +8470,7 @@
           "issue": "2",
           "pages": "767-779",
           "doi": "10.1016/j.gr.2012.12.009",
-          "notes": "From detrital zircon maximum depositional ages, puts the base of the formation \"at or near the Albian/Cenomanian boundary\" and its upper part \"into or past the early Turonian\".\n"
+          "notes": "From detrital zircon maximum depositional ages, puts the base of the formation \"at or near the Albian/Cenomanian boundary\" and its upper part \"into or past the early Turonian\"; its conclusions hold that the youngest zircon population \"was likely deposited syndepositionally\" and that deposition \"occurred within the early-Turonian to Turonian–Cenomanian boundary\".\n"
         },
         {
           "id": "gray2002a",
@@ -8333,6 +8491,185 @@
           "volume": "68",
           "pages": "144-151",
           "notes": "Keeps the unit as a formation (\"No change is proposed for the Winton and Mackunda Formations\") and places it in a new subgroup with the Mackunda: \"For this sequence we propose the term Manuka Sub-group.\" Gives no age.\n"
+        }
+      ]
+    },
+    "Hongtuya": {
+      "rank": "formation",
+      "parent": "Wangshi",
+      "lithology": "brick-red and purplish-red fine sandstone and siltstone, with sandy conglomerate interbeds",
+      "description": "The Hongtuya Formation is a formation of the Wangshi Group in Shandong, China, dated to the Campanian stage of the Late Cretaceous. It consists mainly of brick-red and purplish-red fine sandstone and siltstone, with sandy conglomerate interbeds. Dinosaurs known from it include Tsintaosaurus, Tanius, Chingkankousaurus, Laiyangosaurus and 5 other genera.",
+      "period": {
+        "name": [
+          "Late Cretaceous"
+        ],
+        "stage": [
+          "Campanian"
+        ],
+        "from_ma": 83.6,
+        "to_ma": 72.2
+      },
+      "references": [
+        {
+          "id": "zhang1996a",
+          "authors": "Zhang, Z. Q.; Liu, M. W. (eds.)",
+          "year": 1996,
+          "title": "山东省岩石地层 [Stratigraphy (Lithostratigraphic) of Shandong Province]",
+          "series": "全国地层多重划分对比研究 [Multiple Classification and Correlation of the Stratigraphy of China]",
+          "volume": "37",
+          "publisher": "China University of Geosciences Press, Wuhan",
+          "also_cited_as": [
+            {
+              "author": "Shandong Bureau of Geology and Mineral Resources"
+            }
+          ],
+          "notes": "Adopts it as the third of the Wangshi Group's five formations, named by Liu Mingwei and colleagues in 1994, with its holostratotype at Guliu, Laiyang. Source of the lithology.\n"
+        },
+        {
+          "id": "an2015a",
+          "authors": "An, W.; Kuang, H. W.; Liu, Y. Q.; Peng, N.; Xu, K. M.; Xu, H.; Zhang, P.; Wang, K. B.; Chen, S. Q.; Zhang, Y. X.",
+          "year": 2015,
+          "title": "Detrital zircon dating and tracing the provenance of dinosaur bone beds from the Late Cretaceous Wangshi Group in Zhucheng, Shandong, East China",
+          "journal": "Journal of Palaeogeography",
+          "volume": "5",
+          "issue": "1",
+          "pages": "72-99",
+          "doi": "10.1016/j.jop.2015.11.002",
+          "notes": "The formation \"was deposited during the Campanian\", from a 77.3 Ma maximum depositional age for \"the dinosaur bone beds of the Hongtuya Formation\"; the paper also places it in \"the Late Cretaceous Wangshi Group\" and says it \"was deposited in the latest Cretaceous\".\n"
+        },
+        {
+          "id": "yao2026a",
+          "authors": "Yao, H.; Qiu, W.; Yu, J.; Yang, L.; Wang, H.; Cao, S.; Zhao, K.; Xu, M.; Shi, G.; Lou, F.; Zeng, C.; Lu, P.; Wu, R.; Xu, X.; Han, F.; Xing, H.",
+          "year": 2026,
+          "title": "A new saurolophine hadrosaurid (Dinosauria: Ornithopoda) from the Upper Cretaceous of South China, providing further support for the possible Asian origin of Brachylophosaurini",
+          "journal": "Journal of Systematic Palaeontology",
+          "publisher": "Informa UK Limited",
+          "volume": "24",
+          "issue": "1",
+          "pages": "2635569",
+          "doi": "10.1080/14772019.2026.2635569",
+          "notes": "Narrows it to \"middle to late Campanian\".\n"
+        },
+        {
+          "id": "zhang2019a",
+          "authors": "Zhang, J.; Wang, X.; Wang, Q.; Jiang, S.; Cheng, X.; Li, N.; Qiu, R.",
+          "year": 2019,
+          "title": "A new saurolophine hadrosaurid (Dinosauria: Ornithopoda) from the Upper Cretaceous of Shandong, China",
+          "journal": "Anais da Academia Brasileira de Ciências",
+          "publisher": "FapUNIFESP (SciELO)",
+          "volume": "91",
+          "issue": "suppl 2",
+          "doi": "10.1590/0001-3765201720160920",
+          "notes": "Follows Hu and colleagues (2001), whose Jiangjunding and Jingangkou formations divide the beds the province places in the Hongtuya, and notes that Yan and Chen (2005) \"obtained an isotope age of 73 Ma for the Jingangkou Formation (which they called the Hongtuya Formation) based on a basalt sample from the town of Daxizhuang in Jiaozhou City\". The age is relayed, with no method or level given.\n"
+        },
+        {
+          "id": "borinder2021a",
+          "authors": "Borinder, N. H.; Poropat, S. F.; Campione, N. E.; Wigren, T.; Kear, B. P.",
+          "year": 2021,
+          "title": "Postcranial osteology of the basally branching hadrosauroid dinosaur Tanius sinensis from the Upper Cretaceous Wangshi Group of Shandong, China",
+          "journal": "Journal of Vertebrate Paleontology",
+          "publisher": "Taylor and Francis",
+          "volume": "41",
+          "issue": "1",
+          "pages": "e1914642",
+          "doi": "10.1080/02724634.2021.1914642",
+          "notes": "Places the Hongtuya beneath the Jiangjunding Formation, which it gives as upper Campanian–lower Maastrichtian, and relays a radiometric date of 72.9–73.5 Ma from the uppermost Hongtuya after Yan and colleagues (2005).\n"
+        },
+        {
+          "id": "xu2019a",
+          "authors": "Xu, K. M.; Li, G.; Ning, Z. G.; Wang, Y. P.; Qin, J.; Zhang, F. Z.; Li, X. Z.; Zhu, X. Q.",
+          "year": 2019,
+          "title": "Field excursion introduction for IGCP 679 1st International Symposium: progress in Cretaceous geology in Shandong Province, China",
+          "journal": "Open Journal of Geology",
+          "volume": "9",
+          "pages": "722-725",
+          "doi": "10.4236/ojg.2019.910085",
+          "notes": "A field-trip note from the Shandong Institute of Geological Survey that visits \"the Hongtuya Formation of the Wangshi Group between Jiangjuding and Jingangkou\", the dinosaur sites of Zhucheng lying in the lower part of the formation, and orders the group Linjiazhuang, Xingezhuang, Hongtuya and Jiaozhou.\n"
+        },
+        {
+          "id": "hu2001a",
+          "authors": "Hu, C. Z.; Cheng, Z. W.; Pang, Q. Q.; Fang, X. S.",
+          "year": 2001,
+          "title": "Shantungosaurus giganteus",
+          "publisher": "Geological Publishing House, Beijing",
+          "pages": "1-116",
+          "notes": "Divides the beds into its own Jiangjunding Formation, about 1,000 m at Laiyang with Tanius sinensis, and a Jingangkou Formation about 680 m thick with Tsintaosaurus, above a Xingezhuang Formation that holds Shantungosaurus at Longgujian; the scheme follows a 1995 revision and does not use the Hongtuya.\n"
+        },
+        {
+          "id": "prieto-márquez2013b",
+          "authors": "Prieto-Márquez, A.; Wagner, J. R.",
+          "year": 2013,
+          "title": "The \"unicorn\" dinosaur that wasn't: a new reconstruction of the crest of Tsintaosaurus and the early evolution of the lambeosaurine crest and rostrum",
+          "journal": "PLOS ONE",
+          "publisher": "Public Library of Science (PLoS)",
+          "volume": "8",
+          "issue": "11",
+          "pages": "e82268",
+          "doi": "10.1371/journal.pone.0082268",
+          "notes": "Gives the Tsintaosaurus bonebed near Chingkankou as \"Lower Campanian ... Jingangkou Formation, Wangshi Group\", the beds the province places in the Hongtuya.\n"
+        },
+        {
+          "id": "buffetaut1995a",
+          "authors": "Buffetaut, E.",
+          "year": 1995,
+          "title": "An ankylosaurid dinosaur from the Upper Cretaceous of Shandong (China)",
+          "journal": "Geological Magazine",
+          "volume": "132",
+          "issue": "6",
+          "pages": "683-692",
+          "doi": "10.1017/S0016756800018914",
+          "notes": "Records Young's (1958) placement of the locality that yielded the Tanius type \"in the lower part of the Wangshi Group, below the Jingangkou\" locality.\n"
+        },
+        {
+          "id": "yan2005a",
+          "authors": "Yan, J.; Chen, J. F.",
+          "year": 2005,
+          "title": "Clinopyroxene megacrysts in the Late Mesozoic basalts from Daxizhuang, Jiaozhou",
+          "journal": "Journal of Anhui University of Science and Technology (Natural Science)",
+          "volume": "25",
+          "issue": "3",
+          "pages": "9-13",
+          "notes": "Puts the 73 Ma Daxizhuang basalt only in the Wangshi Group, taking the date from earlier work, and relays a K–Ar age of 70 Ma for the Hongtuya from the provincial lithostratigraphy.\n"
+        },
+        {
+          "id": "yan2005b",
+          "authors": "Yan, J.; Chen, J. F.; Xie, Z.; Gao, T. S.; Foland, K. A.; Zhang, X. D.; Liu, M. W.",
+          "year": 2005,
+          "title": "[Studies on petrology and geochemistry of the Late Cretaceous basalts and mantle-derived xenoliths from eastern Shandong]",
+          "journal": "Acta Petrologica Sinica",
+          "volume": "21",
+          "pages": "99-112"
+        },
+        {
+          "id": "young1958a",
+          "authors": "Young, C. C.",
+          "year": 1958,
+          "title": "The dinosaurian remains of Laiyang, Shantung",
+          "journal": "Palaeontologia Sinica, New Series C, Whole Number",
+          "volume": "142",
+          "issue": "16",
+          "pages": "1-138"
+        },
+        {
+          "id": "xing2014b",
+          "authors": "Xing, H.; Zhao, X.; Wang, K.; Li, D.; Chen, S.; Mallon, J. C.; Zhang, Y.; Xu, X.",
+          "year": 2014,
+          "title": "Comparative osteology and phylogenetic relationship of Edmontosaurus and Shantungosaurus (Dinosauria: Hadrosauridae) from the Upper Cretaceous of North America and East Asia",
+          "journal": "Acta Geologica Sinica (English Edition)",
+          "volume": "88",
+          "issue": "6",
+          "pages": "1623-1652",
+          "doi": "10.1111/1755-6724.12334"
+        },
+        {
+          "id": "tan1923a",
+          "authors": "Tan, H. C.",
+          "year": 1923,
+          "title": "New research on the Mesozoic and early Tertiary geology in Shantung",
+          "journal": "Bulletin of the Geological Survey of China",
+          "volume": "5",
+          "issue": "2",
+          "pages": "95-135"
         }
       ]
     },
@@ -8653,14 +8990,14 @@
         },
         {
           "id": "karczewska1983a",
-          "authors": "Karczewska, J.; Ziembinska-Tworzydlo, M.",
+          "authors": "Karczewska, J.; Ziembińska-Tworzydło, M.",
           "year": 1983,
           "title": "Age of the Upper Cretaceous Nemegt Formation (Mongolia) on charophytan evidence",
           "journal": "Acta Palaeontologica Polonica",
           "volume": "28",
           "issue": "1-2",
           "pages": "137-146",
-          "notes": "Finds from its charophytes that the formation \"can not be considered younger than the Lower Campanian\", older than earlier datings had placed it.\n"
+          "notes": "Finds from its charophytes that the formation \"can not be considered younger than the Lower Campanian\", a bound, older than earlier datings had placed it. Van Itterbeeck and colleagues (2005) reject the estimate, since the Nemegt overlies the Baruungoyot, which radiometric dates make Campanian.\n"
         },
         {
           "id": "fox1978a",
@@ -8708,6 +9045,17 @@
           "volume": "30",
           "pages": "111-146",
           "notes": "Source of the lithology.\n"
+        },
+        {
+          "id": "vanitterbeeck2005b",
+          "authors": "Van Itterbeeck, J.; Horne, D. J.; Bultynck, P.; Vandenberghe, N.",
+          "year": 2005,
+          "title": "Stratigraphy and palaeoenvironment of the dinosaur-bearing Upper Cretaceous Iren Dabasu Formation, Inner Mongolia, People's Republic of China",
+          "journal": "Cretaceous Research",
+          "volume": "26",
+          "issue": "4",
+          "pages": "699-725",
+          "doi": "10.1016/j.cretres.2005.03.004"
         }
       ]
     },
@@ -8821,6 +9169,34 @@
         }
       ]
     },
+    "Grey Chalk": {
+      "rank": "subgroup",
+      "parent": "Chalk",
+      "lithology": "clayey, marly chalk without flint",
+      "description": "The Grey Chalk is a subgroup of the Chalk in Cambridgeshire and Kent, United Kingdom, dated to the Cenomanian stage of the Late Cretaceous. It consists mainly of clayey, marly chalk without flint. It includes the West Melbury Marly Chalk. Dinosaurs known from it include Acanthopholis, Eucercosaurus, Macrurosaurus and Syngonosaurus.",
+      "period": {
+        "name": [
+          "Late Cretaceous"
+        ],
+        "stage": [
+          "Cenomanian"
+        ],
+        "from_ma": 100.5,
+        "to_ma": 93.9
+      },
+      "references": [
+        {
+          "id": "hopson2005a",
+          "authors": "Hopson, P. M.",
+          "year": 2005,
+          "title": "A stratigraphical framework for the Upper Cretaceous Chalk of England and Scotland, with statements on the Chalk of Northern Ireland and the UK Offshore Sector",
+          "journal": "British Geological Survey Research Report",
+          "publisher": "British Geological Survey",
+          "volume": "RR/05/01",
+          "notes": "Divides the Chalk Group \"into two subgroups, the Grey Chalk and White Chalk subgroups\", defines this one with the West Melbury Marly Chalk and Zig Zag Chalk formations in the Southern Province, and dates it \"Upper Cretaceous, Cenomanian. Mantelliceras mantelli to Calycoceras guerangeri zones\". Source of the lithology.\n"
+        }
+      ]
+    },
     "Trinity": {
       "rank": "group",
       "lithology": "sandstone, claystone and limestone",
@@ -8887,7 +9263,8 @@
     },
     "Manuka": {
       "rank": "subgroup",
-      "description": "The Manuka Subgroup is a subgroup in Queensland, Australia, dated to the Albian to Turonian stages of the Early Cretaceous and the Late Cretaceous. It includes the Mackunda Formation and the Winton Formation. Dinosaurs known from it include Diamantinasaurus, Australotitan, Muttaburrasaurus, Australovenator and 2 other genera.",
+      "parent": "Rolling Downs",
+      "description": "The Manuka Subgroup is a subgroup of the Rolling Downs Group in Queensland, Australia, dated to the Albian to Turonian stages of the Early Cretaceous and the Late Cretaceous. It includes the Mackunda Formation and the Winton Formation. Dinosaurs known from it include Diamantinasaurus, Australotitan, Muttaburrasaurus, Australovenator and 2 other genera.",
       "period": {
         "name": [
           "Early Cretaceous",
@@ -8949,6 +9326,11 @@
           "id": "whitehouse1955a",
           "authors": "Whitehouse, F. W.",
           "year": 1955,
+          "also_cited_as": [
+            {
+              "year": 1954
+            }
+          ],
           "title": "The geology of the Queensland portion of the Great Artesian Basin",
           "book": "Artesian Water Supplies in Queensland",
           "series": "Queensland Parliamentary Paper",
@@ -8959,19 +9341,182 @@
         }
       ]
     },
+    "Wangshi": {
+      "rank": "group",
+      "lithology": "red clastic rocks",
+      "description": "The Wangshi Group is a group in Shandong, China, dated to the Coniacian to Maastrichtian stages of the Early Cretaceous and the Late Cretaceous. It consists mainly of red clastic rocks. It includes the Hongtuya Formation. Dinosaurs known from it include Tsintaosaurus, Tanius, Anomalipes, Chingkankousaurus and 9 other genera.",
+      "period": {
+        "name": [
+          "Early Cretaceous",
+          "Late Cretaceous"
+        ],
+        "stage": [
+          "Coniacian",
+          "Santonian",
+          "Campanian",
+          "Maastrichtian"
+        ],
+        "from_ma": 89.8,
+        "to_ma": 66
+      },
+      "dispute": {
+        "summary": "The age of the lower part is disputed. Xu and colleagues (2019), correlating the Linjiazhuang and Xingezhuang formations with the Malanggou and Tianjialou formations, hold that \"The lower part of the Wangshi Group should be assigned to the upper Lower Cretaceous\", and the provincial lithostratigraphy (Zhang and Liu, 1996) dates the basal Linjiazhuang Formation Early Cretaceous on Psittacosaurus; Yu and colleagues (2018) and Brusatte and colleagues (2013) give the group an Upper Cretaceous age.\n"
+      },
+      "references": [
+        {
+          "id": "yu2018a",
+          "authors": "Yu, Y.; Wang, K.; Chen, S.; Sullivan, C.; Wang, S.; Wang, P.; Xu, X.",
+          "year": 2018,
+          "title": "A new caenagnathid dinosaur from the Upper Cretaceous Wangshi Group of Shandong, China, with comments on size variation among oviraptorosaurs",
+          "journal": "Scientific Reports",
+          "publisher": "Springer Science and Business Media LLC",
+          "volume": "8",
+          "issue": "1",
+          "doi": "10.1038/s41598-018-23252-2",
+          "notes": "Gives group rank and an Upper Cretaceous age for the Shandong beds."
+        },
+        {
+          "id": "brusatte2013a",
+          "authors": "Brusatte, S. L.; Hone, D. W. E.; Xu, X.",
+          "year": 2013,
+          "title": "Phylogenetic revision of Chingkankousaurus fragilis, a forgotten tyrannosauroid specimen from the Late Cretaceous of China",
+          "book": "Tyrannosaurid Paleobiology",
+          "publisher": "Indiana University Press, Bloomington",
+          "notes": "Calls it a series and dates it \"Campanian-?Maastrichtian\", citing Weishampel and colleagues (2004) and Zhao and colleagues (2008).\n"
+        },
+        {
+          "id": "buffetaut1995a",
+          "authors": "Buffetaut, E.",
+          "year": 1995,
+          "title": "An ankylosaurid dinosaur from the Upper Cretaceous of Shandong (China)",
+          "journal": "Geological Magazine",
+          "volume": "132",
+          "issue": "6",
+          "pages": "683-692",
+          "doi": "10.1017/S0016756800018914",
+          "notes": "Relays two readings. After Sloan, as quoted by Dong (1992), \"the Wangshi 'Formation' may range in age from Coniacian to Maastrichtian\"; after Chen (1983), \"the upper part of the Wangshi Group may be correlated with the 'Belly River or Edmonton beds of North America', which means Campanian to Maastrichtian, while the lower part may be early Late Cretaceous in age\".\n"
+        },
+        {
+          "id": "xu2019a",
+          "authors": "Xu, K. M.; Li, G.; Ning, Z. G.; Wang, Y. P.; Qin, J.; Zhang, F. Z.; Li, X. Z.; Zhu, X. Q.",
+          "year": 2019,
+          "title": "Field excursion introduction for IGCP 679 1st International Symposium: progress in Cretaceous geology in Shandong Province, China",
+          "journal": "Open Journal of Geology",
+          "volume": "9",
+          "pages": "722-725",
+          "doi": "10.4236/ojg.2019.910085",
+          "notes": "Places the lower part of the group in the Early Cretaceous: \"The lower part of the Wangshi Group should be assigned to the upper Lower Cretaceous.\" It correlates the Malanggou and Tianjialou formations with the Linjiazhuang and Xingezhuang formations of the lower Wangshi Group.\n"
+        },
+        {
+          "id": "weishampel2004b",
+          "authors": "Weishampel, D. B.; Barrett, P. M.; Coria, R. A.; Le Loeuff, J.; Xu, X.; Zhao, X.; Sahni, A.; Gomani, E. M. P.; Noto, C. R.",
+          "year": 2004,
+          "title": "Dinosaur distribution",
+          "book": "The Dinosauria, Second Edition (Weishampel, D. B.; Dodson, P.; Osmólska, H., eds.)",
+          "publisher": "University of California Press, Berkeley",
+          "pages": "517-606",
+          "doi": "10.1525/california/9780520242098.003.0027"
+        },
+        {
+          "id": "dong1978b",
+          "authors": "Dong, Z.",
+          "year": 1978,
+          "title": "[A new genus of Pachycephalosauria from Laiyang, Shantung]",
+          "journal": "Vertebrata PalAsiatica",
+          "volume": "16",
+          "issue": "4",
+          "pages": "225-228"
+        },
+        {
+          "id": "borinder2021a",
+          "authors": "Borinder, N. H.; Poropat, S. F.; Campione, N. E.; Wigren, T.; Kear, B. P.",
+          "year": 2021,
+          "title": "Postcranial osteology of the basally branching hadrosauroid dinosaur Tanius sinensis from the Upper Cretaceous Wangshi Group of Shandong, China",
+          "journal": "Journal of Vertebrate Paleontology",
+          "publisher": "Taylor and Francis",
+          "volume": "41",
+          "issue": "1",
+          "pages": "e1914642",
+          "doi": "10.1080/02724634.2021.1914642",
+          "notes": "Treats the unit at group rank and dates a formation within it: material comes from \"Upper Cretaceous (upper Campanian-lower Maastrichtian) sediments in the Jiangjunding Formation, which is a subunit of the Wangshi Group\". It also records a radiometric tie on the unit beneath, \"A radiometric date of 72.9-73.5 Ma ... from the uppermost section of the underlying Hongtuya Formation\".\n"
+        },
+        {
+          "id": "zhang2019a",
+          "authors": "Zhang, J.; Wang, X.; Wang, Q.; Jiang, S.; Cheng, X.; Li, N.; Qiu, R.",
+          "year": 2019,
+          "title": "A new saurolophine hadrosaurid (Dinosauria: Ornithopoda) from the Upper Cretaceous of Shandong, China",
+          "journal": "Anais da Academia Brasileira de Ciências",
+          "publisher": "FapUNIFESP (SciELO)",
+          "volume": "91",
+          "issue": "suppl 2",
+          "doi": "10.1590/0001-3765201720160920"
+        },
+        {
+          "id": "zhao2008a",
+          "authors": "Zhao, Q.; Xu, X.; Jia, C.; Dong, Z.",
+          "year": 2008,
+          "title": "Order Saurischia",
+          "book": "The Chinese Fossil Reptiles and Their Kin (Li, J.; Wu, X.; Zhang, F., eds.)",
+          "publisher": "Science Press, Beijing",
+          "pages": "279-335",
+          "notes": "Uses formation rank and gives only the epoch, in a distribution line: Chingkankousaurus fragilis from \"Laiyang, Shandong Wangshi Formation Late Cretaceous\". The name appears once in the paper, so it is a listing rather than a treatment, and the rank follows the older usage, as in Rozhdestvensky (1968).\n"
+        },
+        {
+          "id": "chen1983a",
+          "authors": "Chen, P. J.",
+          "year": 1983,
+          "title": "A survey of the non-marine Cretaceous in China",
+          "journal": "Cretaceous Research",
+          "volume": "4",
+          "pages": "123-143",
+          "notes": "Dates the group's upper part, with its hadrosaurian fauna, to the age of the Belly River or Edmonton beds, and the lower part, on its invertebrates, as \"early Late Cretaceous\".\n"
+        },
+        {
+          "id": "dong1992a",
+          "authors": "Dong, Z.",
+          "year": 1992,
+          "title": "Dinosaurian Faunas of China",
+          "publisher": "China Ocean Press, Beijing",
+          "isbn": "978-3-540-52084-9"
+        },
+        {
+          "id": "rozhdestvensky1968a",
+          "authors": "Rozhdestvensky, A. K.",
+          "year": 1968,
+          "title": "Gadrozavry Kazakhstana [Hadrosaurs of Kazakhstan]",
+          "journal": "[Upper Paleozoic and Mesozoic Amphibians and Reptiles]. Akademia Naul SSSR, Moscow",
+          "pages": "97-141",
+          "notes": "Coniacian to Santonian on hadrosaur evidence: Tanius is morphologically a later form than Bactrosaurus, so placing the unit in the Cenomanian below the Iren Dabasu Formation \"is hardly proper\", and \"the most likely location of the Wangshih Formation is, as the layer with Jaxartosaurus, in the Coniacian–Santonian interval\".\n"
+        },
+        {
+          "id": "zhang1996a",
+          "authors": "Zhang, Z. Q.; Liu, M. W. (eds.)",
+          "year": 1996,
+          "title": "山东省岩石地层 [Stratigraphy (Lithostratigraphic) of Shandong Province]",
+          "series": "全国地层多重划分对比研究 [Multiple Classification and Correlation of the Stratigraphy of China]",
+          "volume": "37",
+          "publisher": "China University of Geosciences Press, Wuhan",
+          "also_cited_as": [
+            {
+              "author": "Shandong Bureau of Geology and Mineral Resources"
+            }
+          ],
+          "notes": "The provincial lithostratigraphy adopts it as a group named by Tan Xichou in 1923, red clastic rocks above the Qingshan or Dasheng Group and below the Wutu Group, of five formations from the base: \"Linjiazhuang Formation, Xingezhuang Formation, Hongtuya Formation, Jingangkou Formation, and Jiaozhou Formation\" (translated), its age Early Cretaceous to Paleocene. Source of the lithology.\n"
+        }
+      ]
+    },
     "Belly River": {
       "rank": "group",
       "lithology": "interbedded mudstone and very fine-grained sandstone, with coarser sandstone beds and minor bentonite, coal and concretions",
-      "description": "The Belly River Group is a group in Alberta, Canada, dated to the Santonian to Campanian stages of the Late Cretaceous. It consists mainly of interbedded mudstone and very fine-grained sandstone, with coarser sandstone beds and minor bentonite, coal and concretions. It includes the Dinosaur Park Formation, the Foremost Formation and the Oldman Formation. Dinosaurs known from it include Brachylophosaurus, Daspletosaurus, Gorgosaurus, Styracosaurus and 42 other genera.",
+      "description": "The Belly River Group is a group in Alberta, Canada, dated to the Campanian stage of the Late Cretaceous. It consists mainly of interbedded mudstone and very fine-grained sandstone, with coarser sandstone beds and minor bentonite, coal and concretions. It includes the Dinosaur Park Formation, the Foremost Formation and the Oldman Formation. Dinosaurs known from it include Brachylophosaurus, Daspletosaurus, Gorgosaurus, Styracosaurus and 42 other genera.",
       "period": {
         "name": [
           "Late Cretaceous"
         ],
         "stage": [
-          "Santonian",
           "Campanian"
         ],
-        "from_ma": 85.7,
+        "from_ma": 83.6,
         "to_ma": 72.2
       },
       "references": [
@@ -9035,7 +9580,93 @@
           "year": 2010,
           "title": "Belly River Formation",
           "publisher": "Canadian Society of Petroleum Geologists",
-          "notes": "Gives the foothills Belly River, \"including Judith River, Pakowki and Milk River equivalents\", as \"Santonian - Campanian (85.8 - 70.6 ma)\"; the numbers are GTS2004's stage limits, not dates. Source of the lithology.\n"
+          "notes": "Gives the foothills Belly River, \"including Judith River, Pakowki and Milk River equivalents\", as \"Santonian - Campanian (85.8 - 70.6 ma)\", in a header field that names no source; the numbers are GTS2004's stage limits, not dates. Source of the lithology.\n"
+        },
+        {
+          "id": "jerzykiewicz1994a",
+          "authors": "Jerzykiewicz, T.; Norris, D. K.",
+          "year": 1994,
+          "title": "Stratigraphy, structure and syntectonic sedimentation of the Campanian 'Belly River' clastic wedge in the southern Canadian Cordillera",
+          "journal": "Cretaceous Research",
+          "volume": "15",
+          "issue": "4",
+          "pages": "367-399",
+          "doi": "10.1006/cres.1994.1022",
+          "notes": "Raises the Belly River to group rank in the Alberta foothills, as the CSPG lexicon and Rogers and colleagues (2016) report.\n"
+        },
+        {
+          "id": "rogers2016a",
+          "authors": "Rogers, R. R.; Kidwell, S. M.; Deino, A. L.; Mitchell, J. P.; Nelson, K.; Thole, J. T.",
+          "year": 2016,
+          "title": "Age, correlation, and lithostratigraphic revision of the Upper Cretaceous (Campanian) Judith River Formation in its type area (north-central Montana), with a comparison of low- and high-accommodation alluvial records",
+          "journal": "Journal of Geology",
+          "volume": "124",
+          "pages": "99-135",
+          "doi": "10.1086/684289",
+          "notes": "Reports that the Belly River series \"was formalized to group status by Jerzykiewicz and Norris (1994)\".\n"
+        }
+      ]
+    },
+    "Chalk": {
+      "rank": "group",
+      "lithology": "chalk, with or without flint, and discrete marl, calcarenite and phosphatic beds",
+      "description": "The Chalk is a group in Cambridgeshire and Kent, United Kingdom, dated to the Cenomanian to Maastrichtian stages of the Late Cretaceous. It consists mainly of chalk, with or without flint, and discrete marl, calcarenite and phosphatic beds. It includes the Grey Chalk. Dinosaurs known from it include Acanthopholis, Eucercosaurus, Macrurosaurus and Syngonosaurus.",
+      "period": {
+        "name": [
+          "Late Cretaceous"
+        ],
+        "stage": [
+          "Cenomanian",
+          "Turonian",
+          "Coniacian",
+          "Santonian",
+          "Campanian",
+          "Maastrichtian"
+        ],
+        "from_ma": 100.5,
+        "to_ma": 66
+      },
+      "references": [
+        {
+          "id": "hopson2005a",
+          "authors": "Hopson, P. M.",
+          "year": 2005,
+          "title": "A stratigraphical framework for the Upper Cretaceous Chalk of England and Scotland, with statements on the Chalk of Northern Ireland and the UK Offshore Sector",
+          "journal": "British Geological Survey Research Report",
+          "publisher": "British Geological Survey",
+          "volume": "RR/05/01",
+          "notes": "Defines the group and its divisions, among them the Grey Chalk Subgroup, and dates it \"Upper Cretaceous, Cenomanian to Maastrichtian.\" Source of the lithology.\n"
+        }
+      ]
+    },
+    "Rolling Downs": {
+      "rank": "group",
+      "description": "The Rolling Downs Group is a group in Queensland and New South Wales, Australia, dated to the Early Cretaceous and the Late Cretaceous. It includes the Griman Creek Formation and the Manuka Subgroup. Dinosaurs known from it include Diamantinasaurus, Australotitan, Muttaburrasaurus, Australovenator and 7 other genera.",
+      "period": {
+        "name": [
+          "Early Cretaceous",
+          "Late Cretaceous"
+        ]
+      },
+      "references": [
+        {
+          "id": "vine1967a",
+          "authors": "Vine, R. R.; Day, R. W.; Milligan, E. N.; Casey, D. J.; Galloway, M. C.; Exon, N. F.",
+          "year": 1967,
+          "title": "Revision of the nomenclature of the Rolling Downs Group in the Eromanga and Surat basins",
+          "journal": "Queensland Government Mining Journal",
+          "volume": "68",
+          "pages": "144-151",
+          "notes": "Divides the group into the Wilgunya Sub-group, of the Wallumbilla Formation, Toolebuc Limestone and Allaru Mudstone, and the Manuka Sub- group, of the Mackunda and Winton formations.\n"
+        },
+        {
+          "id": "exon1976a",
+          "authors": "Exon, N. F.",
+          "year": 1976,
+          "title": "Geology of the Surat Basin in Queensland",
+          "journal": "Bureau of Mineral Resources, Geology and Geophysics, Australia, Bulletin",
+          "volume": "166",
+          "notes": "Places the Griman Creek Formation in the group in the Surat Basin: \"Within the Rolling Downs Group the major aquifers are the Coreena Member and the lower part of the Griman Creek Formation\".\n"
         }
       ]
     }

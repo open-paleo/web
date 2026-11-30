@@ -9,6 +9,7 @@ import {
     formatAgeRange,
     formatAuthority,
     formatAuthorNames,
+    formatCitedForms,
     formatCountry,
     formatDistinctShortCitations,
     formatGenusCount,
@@ -31,6 +32,7 @@ import {
     splitParagraphs,
     splitPronunciationReadings,
 } from "../src/data/format.ts";
+import { createSiteData } from "../src/data/site-data.ts";
 import { readFixture } from "./fixture.ts";
 
 test("getSurnames reads the reference store's author format", () =>
@@ -310,4 +312,17 @@ test("a pronunciation splits into its readings", () =>
     assert.deepEqual(splitPronunciationReadings(agilisaurus.species[0].pronunciation?.phonetic ?? ""), ["LOU-dur-BACK-eye", "LAW-dur-BACK-eye"]);
     assert.deepEqual(splitPronunciationReadings(apatodon.species[0].pronunciation?.phonetic ?? ""), ["MYE-rus"], "shown though the genus has none");
     assert.deepEqual(splitPronunciationReadings(""), []);
+});
+
+test("formatCitedForms gives each other form a reference is cited in", () =>
+{
+    const references = createSiteData(readFixture()).referenceById;
+    const zhang = references.get("zhang1996a")?.reference;
+    const casamiquela = references.get("casamiquela1983a")?.reference;
+    const osborn = references.get("osborn1905a")?.reference;
+
+    assert.ok(zhang && casamiquela && osborn);
+    assert.deepEqual(formatCitedForms(zhang), ["Shandong Bureau of Geology and Mineral Resources (1996)"]);
+    assert.deepEqual(formatCitedForms(casamiquela), ["Miolano (1983)"], "the cited author stands alone");
+    assert.deepEqual(formatCitedForms(osborn), []);
 });

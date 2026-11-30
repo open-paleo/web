@@ -128,6 +128,25 @@ function hasReferenceKeyMatching(genus: Genus, pattern: RegExp): boolean
 }
 
 /**
+ * Report whether a genus cites a reference that other works cite in another form.
+ *
+ * @param genus - The genus record.
+ * @returns True if one of its references has an also_cited_as form.
+ */
+function hasReferenceCitedOtherwise(genus: Genus): boolean
+{
+    for (const reference of genus.references ?? [])
+    {
+        if ((reference.also_cited_as ?? []).length > 0)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
  * Report whether a genus has a species whose pronunciation gives two readings.
  *
  * @param genus - The genus record.
@@ -224,6 +243,7 @@ chosen.add(findFirstGenus(chosen, (genus) => hasTypeSpeciesLocation(genus, "coun
 chosen.add(findFirstGenus(chosen, (genus) => hasNicknamedTypeSpecimen(genus)));
 chosen.add(findFirstGenus(chosen, (genus) => hasSpeciesWithTwoReadings(genus)));
 chosen.add(findFirstGenus(chosen, (genus) => hasPronouncedSpeciesOnly(genus)));
+chosen.add(findFirstGenus(chosen, (genus) => hasReferenceCitedOtherwise(genus)));
 
 const genera: Record<string, Genus> = {};
 const keptClades = new Set<string>();
