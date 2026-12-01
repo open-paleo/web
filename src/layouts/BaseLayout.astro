@@ -174,9 +174,14 @@ const currentPath = Astro.url.pathname;
         <div class="site-page">
             <main class="site-main" id="content" tabindex="-1">
                 <slot />
-                {/* Which release of the dataset the page shows, at the end of every page; the
-                    intros give the counts instead. */}
-                <p class="page-release" data-pagefind-ignore>This page was built from <a href={homeUrl + "data/"}>release {release.version}</a> of the Open Paleo dataset.</p>
+                {/* The end of every page, under one rule: what the page adds there (the correction
+                    note on record pages), then which release of the dataset the page shows; the
+                    intros give the counts instead. Left out of the search index, since it is the
+                    same on every page. */}
+                <div class="page-end" data-pagefind-ignore>
+                    <slot name="page-end" />
+                    <p class="page-release">This page was built from <a href={homeUrl + "data/"}>release {release.version}</a> of the Open Paleo dataset.</p>
+                </div>
             </main>
         </div>
         <footer class="site-footer">
@@ -647,11 +652,17 @@ const currentPath = Astro.url.pathname;
     }
 
     /* A quiet line under the page's content, set apart from it by a rule. */
+    .page-end
+    {
+        display: grid;
+        gap: var(--space-3);
+        margin-top: var(--space-8);
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--color-line);
+    }
+
     .page-release
     {
-        margin-top: var(--space-8);
-        padding-top: var(--space-3);
-        border-top: 1px solid var(--color-line);
         color: var(--color-muted);
         font-family: var(--font-sans);
         font-size: var(--text-small);

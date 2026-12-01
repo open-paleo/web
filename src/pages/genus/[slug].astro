@@ -202,9 +202,10 @@ const redirectSources = findRedirectSources(getGenusSynonymRedirects(siteData), 
                 <EmbedCode embedCode={embedCode} embedPath={embedPath} genusName={genus.genus} />
             </PageSection>
 
-            <CorrectionLink kind="Genus" name={genus.genus} />
         </RecordMain>
     </article>
+
+    <CorrectionLink slot="page-end" kind="Genus" name={genus.genus} />
 </BaseLayout>
 
 <script>

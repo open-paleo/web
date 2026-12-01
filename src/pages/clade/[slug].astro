@@ -213,9 +213,10 @@ const identifiers = record.identifiers ?? [];
                 <HowToCite citation={citation} subject={entry.name} />
             </PageSection>
 
-            <CorrectionLink kind="Clade" name={entry.name} />
         </RecordMain>
     </article>
+
+    <CorrectionLink slot="page-end" kind="Clade" name={entry.name} />
 </BaseLayout>
 
 <script>

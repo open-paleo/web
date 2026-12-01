@@ -24,22 +24,18 @@ const { kind, name } = Astro.props;
 const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : "";
 ---
 
-{/* Left out of the search index, since it is the same on every page. */}
-<p class="correction-note" data-pagefind-ignore>
+{/* Goes in the layout's page-end slot (slot="page-end"), above the release line, under the
+   rule that ends the page. */}
+<p class="correction-note">
     <span>Spotted something that doesn’t match its source?</span>
     <a href={createCorrectionUrl(kind, name, pageUrl)}>Suggest a correction</a>
     <span class="correction-where">on GitHub, and include the published source that supports it.</span>
 </p>
 
 <style>
-    /* Below the fact panel and every section, across the full width. */
     .correction-note
     {
-        clear: both;
-        margin-top: var(--space-6);
-        padding-top: var(--space-4);
         color: var(--color-muted);
-        border-top: 1px solid var(--color-line);
         font-family: var(--font-sans);
         font-size: var(--text-interface);
     }

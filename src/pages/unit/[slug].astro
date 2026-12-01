@@ -232,9 +232,9 @@ const searchDescription = record ? getFirstSentence(record.description) : "";
                     </PageSection>
                 )}
             </RecordMain>
-
-            <CorrectionLink kind="Rock unit" name={entry.name} />
         </article>
+
+        <CorrectionLink slot="page-end" kind="Rock unit" name={entry.name} />
     </BaseLayout>
 )}
 

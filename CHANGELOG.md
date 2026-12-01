@@ -4,6 +4,15 @@ The site is published continuously from `main`, so changes are grouped by the da
 live, newest first. Add to today's section, creating it if needed. The data the site shows has
 its own changelog in [open-paleo/data](https://github.com/open-paleo/data).
 
+## 2026-11-30
+
+### Fixed
+
+- The end of a page is one block under one rule: on record pages the "Suggest a correction" note,
+  then the line naming the dataset release. Before, each had its own rule and spacing, and a
+  reference page's list of citing pages added a third, shorter rule under its last entry. The
+  lists of citing pages and of notable specimens now rule between entries only
+
 ## 2026-11-29
 
 ### Added

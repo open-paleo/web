@@ -168,9 +168,10 @@ const pageDescription = (parts.title ? parts.title + ", " + byline : capitalizeF
                 </PageSection>
             )}
 
-            <CorrectionLink kind="Reference" name={entry.id + ", " + shortCitation} />
         </RecordMain>
     </article>
+
+    <CorrectionLink slot="page-end" kind="Reference" name={entry.id + ", " + shortCitation} />
 </BaseLayout>
 
 <style>

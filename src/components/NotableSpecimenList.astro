@@ -75,6 +75,13 @@ const anchors = createHeadingAnchors("specimen-", headings);
         border-bottom: 1px solid var(--color-line);
     }
 
+    /* Rules go between specimens; the last needs none, as the next section has its own. */
+    li:last-child
+    {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
     .specimen-name
     {
         font-size: var(--text-heading-3);
