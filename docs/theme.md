@@ -232,6 +232,16 @@ Running text is limited to `--measure` (40rem, about 75 characters of Alegreya a
   52rem the panel stops floating and sits above the text.
 - A genus's species are boxes in a grid: two side by side where they fit, one per row
   otherwise.
+- Spacing comes from the `--space-1` to `--space-8` scale, one step per role:
+
+  | Role | Step |
+  |------|------|
+  | Between the parts of a record page (trail, header, age figure, main content) | `--space-5` |
+  | Between the parts of an interactive page (Map, Search, the tools), so a control stays near what it drives | `--space-5` |
+  | Between the parts of an index or standalone page (header, lists, sections) | `--space-7` |
+  | Between sections, the page end and what comes before them | `--space-8` |
+  | Inside a record page's header (name, authority line, etymology) | `--space-3` |
+  | Inside an index or standalone page's header (title, intro, find field) | `--space-4` |
 - Surfaces are flat. Borders and fills mark the few elements that are separate objects (the
   fact panel, species boxes, the dispute note); sections are separated by space and headings, not boxes.
   Radius is 4px on panels and 2px on bars and badges.
