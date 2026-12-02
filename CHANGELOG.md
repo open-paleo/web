@@ -4,6 +4,15 @@ The site is published continuously from `main`, so changes are grouped by the da
 live, newest first. Add to today's section, creating it if needed. The data the site shows has
 its own changelog in [open-paleo/data](https://github.com/open-paleo/data).
 
+## 2026-12-01
+
+### Fixed
+
+- Works whose citation keys differ only in punctuation or accents, such as `t'an1923a` and
+  `tan1923a`, no longer stop the build by sharing an address. The shared address
+  (`reference/tan1923a/`) lists the works, and each has its own page at that address plus a code
+  made from its key. Every other reference keeps its address
+
 ## 2026-11-30
 
 ### Fixed

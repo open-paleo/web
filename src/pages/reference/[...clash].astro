@@ -1,0 +1,152 @@
+---
+import Prose from "../../components/Prose.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatShortCitation, joinWithAnd, joinWithOr } from "../../data/format.ts";
+import type { ReferenceClash } from "../../data/site-data.ts";
+import { getSiteData } from "../../data/site-data.ts";
+import { createPagePath } from "../../data/urls.ts";
+
+/**
+ * Properties of the page at an address several works' keys reduce to.
+ */
+type Props = {
+    /**
+     * The shared address and the works.
+     */
+    clash: ReferenceClash;
+};
+
+/**
+ * One shared address's page: its URL parameter and its properties.
+ */
+type ClashPath = {
+    /**
+     * URL parameters: the shared slug.
+     */
+    params: ClashPathParameters;
+
+    /**
+     * Properties passed to the page.
+     */
+    props: Props;
+};
+
+/**
+ * URL parameters of a shared address's page.
+ */
+type ClashPathParameters = {
+    /**
+     * The slug the works' keys reduce to, as in reference/{clash}/.
+     */
+    clash: string;
+};
+
+/**
+ * List a page for every address several works' keys reduce to ("t'an1923a" and "tan1923a" both
+ * reduce to tan1923a). No work's own page has such an address. A rest parameter, so
+ * reference/[slug].astro comes first should the two ever name the same path.
+ *
+ * @returns The path and properties of every shared address's page.
+ */
+export function getStaticPaths(): Array<ClashPath>
+{
+    const paths = new Array<ClashPath>();
+
+    for (const clash of getSiteData().referenceClashes)
+    {
+        paths.push({ params: { clash: clash.slug }, props: { clash } });
+    }
+
+    return paths;
+}
+
+const { clash } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL;
+const citations = new Array<string>();
+
+for (const entry of clash.references)
+{
+    citations.push(formatShortCitation(entry.reference));
+}
+---
+
+<BaseLayout title={joinWithOr(citations)} description={"Works in Open Paleo that share this address: " + joinWithAnd(citations) + "."} navigationItem="references">
+    <div class="clash-page">
+        <header class="clash-header">
+            <h1>{joinWithOr(citations)}</h1>
+            <p class="clash-summary">
+                More than one work in Open Paleo has this address, because their citation keys differ only in
+                punctuation or accents. Choose the one you’re looking for:
+            </p>
+        </header>
+        <ul class="clash-list">
+            {clash.references.map((entry) => (
+                <li>
+                    <a href={createPagePath(baseUrl, "reference", entry.slug)}>{formatShortCitation(entry.reference)}</a>
+                    {entry.reference.title && <span class="clash-title"><Prose text={entry.reference.title} /></span>}
+                    <span class="clash-key">Citation key {entry.id}</span>
+                </li>
+            ))}
+        </ul>
+    </div>
+</BaseLayout>
+
+<style>
+    .clash-page
+    {
+        display: grid;
+        gap: var(--space-7);
+        max-width: var(--measure);
+    }
+
+    .clash-header
+    {
+        display: grid;
+        gap: var(--space-4);
+    }
+
+    h1
+    {
+        font-size: var(--text-heading-1);
+        line-height: 1.25;
+    }
+
+    .clash-summary
+    {
+        color: var(--color-muted);
+    }
+
+    .clash-list
+    {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    /* Rules go between works; the last needs none. */
+    li
+    {
+        display: grid;
+        gap: var(--space-1);
+        padding-block: var(--space-3);
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    li:last-child
+    {
+        border-bottom: 0;
+    }
+
+    li > a
+    {
+        justify-self: start;
+    }
+
+    .clash-key
+    {
+        color: var(--color-muted);
+        font-family: var(--font-sans);
+        font-size: var(--text-small);
+    }
+</style>

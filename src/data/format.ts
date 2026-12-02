@@ -624,6 +624,23 @@ export function joinWithAnd(items: Array<string>): string
 }
 
 /**
+ * Join the items of a list as a sentence offering a choice does, with "or" before the last:
+ * ["T'an (1923)", "Tan (1923)"] becomes "T'an (1923) or Tan (1923)".
+ *
+ * @param items - The items.
+ * @returns The list, or an empty string for none.
+ */
+export function joinWithOr(items: Array<string>): string
+{
+    if (items.length <= 1)
+    {
+        return items[0] ?? "";
+    }
+
+    return items.slice(0, -1).join(", ") + " or " + items[items.length - 1];
+}
+
+/**
  * Get the first sentence of a passage, for a page's search-engine description.
  *
  * A sentence ends at a period, question mark or exclamation mark, optionally followed by a

@@ -182,6 +182,7 @@ const samplePages: Array<SamplePage> = [
     { path: "unit/neuquen/", reason: "group with formations and many genera" },
     { path: "unit/abajo-shale/", reason: "member's page that sends readers to its section" },
     { path: "reference/osborn1905a/", reason: "reference cited by many records" },
+    { path: "reference/tan1923a/", reason: "address two works' keys reduce to (t'an1923a, tan1923a), listing both" },
     { path: "stage/bathonian/", reason: "stage page" },
     { path: "period/jurassic/", reason: "period page" },
 ];

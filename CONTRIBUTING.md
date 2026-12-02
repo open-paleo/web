@@ -144,6 +144,7 @@ files.
 | `site-data.ts` | `getSiteData()`: sorted genera, the clade tree with children and genus counts, every reference with the records that cite it, and URL slugs |
 | `dataset.ts` | The dataset's types |
 | `slugs.ts`, `urls.ts` | URL slugs and page paths, the correction links, and an address in lowercase for the 404 page (see "Redirects" below) |
+| `reference-addresses.ts` | Each reference's page address: its key as a slug, or, when keys differ only in punctuation or accents and so reduce to the same slug ("t'an1923a" and "tan1923a"), the slug plus a code made from the full key, with a page at the shared slug listing the works |
 | `synonym-redirects.ts` | The pages at genus and clade synonyms' addresses, and the synonyms each record's "Redirected from" note names (see "Redirects" below) |
 | `format.ts`, `records.ts`, `taxon-names.ts` | Formatting values for display, reading records, and finding taxon names in prose |
 | `age-figure.ts`, `time-pages.ts`, `home.ts` | The geologic timeline, the age figure, the stage and period pages, and the home page's chart and lists |

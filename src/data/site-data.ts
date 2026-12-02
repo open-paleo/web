@@ -2,6 +2,7 @@ import type { GeologicTimeline } from "./age-figure.ts";
 import { createGeologicTimeline } from "./age-figure.ts";
 import type { Clade, Genus, Metadata, OpenPaleoDataset, Reference, TreeNode } from "./dataset.ts";
 import { loadDataset } from "./load-dataset.ts";
+import { createReferenceAddresses } from "./reference-addresses.ts";
 import { getTypeSpecies } from "./records.ts";
 import { createSlug } from "./slugs.ts";
 import type { TaxonNameIndex } from "./taxon-names.ts";
@@ -165,6 +166,21 @@ export type NamedTaxon = {
 };
 
 /**
+ * An address several works' keys reduce to, with those works: the page there lists them.
+ */
+export type ReferenceClash = {
+    /**
+     * The shared address: reference/{slug}/.
+     */
+    slug: string;
+
+    /**
+     * The works, in key order, each at its own address.
+     */
+    references: Array<ReferenceEntry>;
+};
+
+/**
  * The dataset arranged for page generation.
  */
 export type SiteData = {
@@ -202,6 +218,12 @@ export type SiteData = {
      * Cited works by key.
      */
     referenceById: Map<string, ReferenceEntry>;
+
+    /**
+     * Addresses whose works' keys reduce to the same slug ("t'an1923a" and "tan1923a"), each with
+     * those works, for the page at that address that lists them.
+     */
+    referenceClashes: Array<ReferenceClash>;
 
     /**
      * Genus and species names, for setting them in italics in prose.
@@ -490,6 +512,10 @@ export function createSiteData(dataset: OpenPaleoDataset): SiteData
     const referenceIds = [...referenceById.keys()].sort(nameCollator.compare);
     const references = new Array<ReferenceEntry>();
     const referenceSlugs = new Array<string>();
+    // What each address belongs to, for the error if two pages would share one.
+    const referencePages = new Array<string>();
+    const referenceAddresses = createReferenceAddresses(referenceIds);
+    const referenceClashes = new Array<ReferenceClash>();
     const genusSlugs = new Array<string>();
     const cladeSlugs = new Array<string>();
 
@@ -497,8 +523,24 @@ export function createSiteData(dataset: OpenPaleoDataset): SiteData
     {
         const entry = referenceById.get(id) as ReferenceEntry;
 
+        entry.slug = referenceAddresses.slugById.get(id) ?? entry.slug;
         references.push(entry);
+        referencePages.push(id);
         referenceSlugs.push(entry.slug);
+    }
+
+    for (const clash of referenceAddresses.clashes)
+    {
+        const clashing = new Array<ReferenceEntry>();
+
+        for (const id of clash.ids)
+        {
+            clashing.push(referenceById.get(id) as ReferenceEntry);
+        }
+
+        referenceClashes.push({ slug: clash.slug, references: clashing });
+        referencePages.push("the list of works at " + clash.slug);
+        referenceSlugs.push(clash.slug);
     }
 
     for (const genus of genera)
@@ -513,7 +555,7 @@ export function createSiteData(dataset: OpenPaleoDataset): SiteData
 
     checkUniqueSlugs("genera", genusNames, genusSlugs);
     checkUniqueSlugs("clades", cladeNames, cladeSlugs);
-    checkUniqueSlugs("references", referenceIds, referenceSlugs);
+    checkUniqueSlugs("references", referencePages, referenceSlugs);
 
     return {
         metadata: dataset._metadata,
@@ -523,6 +565,7 @@ export function createSiteData(dataset: OpenPaleoDataset): SiteData
         cladeByName,
         references,
         referenceById,
+        referenceClashes,
         taxonNames: createTaxonNameIndex(dataset),
         timeline: dataset.timescale ? createGeologicTimeline(dataset.timescale) : undefined,
     };
