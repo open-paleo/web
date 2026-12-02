@@ -14,6 +14,9 @@ import { createPagePath } from "../../data/urls.ts";
 const siteData = getSiteData();
 const timePages = getTimePages();
 const baseUrl = import.meta.env.BASE_URL;
+// The published chart the dataset's stage boundaries follow, as the dataset names it.
+const timescaleChart = siteData.timeline?.chart ?? "";
+const timescaleChartUrl = "https://stratigraphy.org/chart/";
 const periodNames = new Set<string>();
 const stageCounts = new Array<StageCount>();
 
@@ -56,6 +59,12 @@ const periodList = joinWithAnd([...periodNames]);
                 millions of years and how many genera are known from it; select a stage or a period to see its genera.
                 A genus known from more than one stage counts in each.
             </p>
+            {timescaleChart && (
+                <p class="time-source">
+                    The names and ages of the periods, epochs and stages follow the time scale published by the
+                    International Commission on Stratigraphy (ICS): the <a href={timescaleChartUrl}>{timescaleChart}</a>.
+                </p>
+            )}
         </header>
 
         {stageCounts.length > 0 && <GeneraThroughTime stages={stageCounts} label="Genera known from each stage" axisGrouping="period" />}
@@ -119,6 +128,14 @@ const periodList = joinWithAnd([...periodNames]);
     {
         max-width: var(--measure);
         color: var(--color-muted);
+    }
+
+    .time-source
+    {
+        max-width: var(--measure);
+        color: var(--color-muted);
+        font-family: var(--font-sans);
+        font-size: var(--text-small);
     }
 
     /* Fixed columns, so the tables of every period line up. */

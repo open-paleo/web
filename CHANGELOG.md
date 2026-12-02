@@ -6,6 +6,21 @@ its own changelog in [open-paleo/data](https://github.com/open-paleo/data).
 
 ## 2026-12-01
 
+### Added
+
+- The Time page names the time scale its periods, epochs and stages follow, with a link: the
+  International Commission on Stratigraphy's chart, as the dataset records it
+- Every button changes under the pointer: outlined buttons take a light accent fill, filled
+  ones a stronger accent
+
+### Changed
+
+- Genus pages set their references and notable specimens in two columns where both fit, as on
+  wide screens, which roughly halves their height
+- Spacing follows one step per role: the same space between the parts of every record page, of
+  every index and standalone page, and inside every record page's header
+- The header's links sit on the same baseline as the wordmark
+
 ### Fixed
 
 - Works whose citation keys differ only in punctuation or accents, such as `t'an1923a` and
