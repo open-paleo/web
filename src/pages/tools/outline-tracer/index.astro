@@ -392,6 +392,14 @@ const licenseOptions = getLicenseOptions();
         font-weight: 700;
     }
 
+    /* Filled, so it takes the stronger accent under the pointer rather than the outlined buttons'
+       light fill, which its light label wouldn't show on. */
+    .tracer-trace:not(:disabled):hover
+    {
+        background: var(--color-accent-strong);
+        border-color: var(--color-accent-strong);
+    }
+
     .tracer-trace:disabled
     {
         color: var(--color-muted);
