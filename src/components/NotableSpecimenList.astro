@@ -56,10 +56,14 @@ const anchors = createHeadingAnchors("specimen-", headings);
 </ul>
 
 <style>
+    /* Two columns where both fit at 24rem or wider; one otherwise. Each specimen's heading starts
+       it, so space separates them, not rules, which would end at uneven heights in two columns. */
     .notable-specimens
     {
         display: grid;
-        gap: var(--space-5);
+        grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+        align-items: start;
+        gap: var(--space-6) var(--space-7);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -71,15 +75,6 @@ const anchors = createHeadingAnchors("specimen-", headings);
         display: grid;
         gap: var(--space-2);
         max-width: var(--measure);
-        padding-bottom: var(--space-5);
-        border-bottom: 1px solid var(--color-line);
-    }
-
-    /* Rules go between specimens; the last needs none, as the next section has its own. */
-    li:last-child
-    {
-        padding-bottom: 0;
-        border-bottom: 0;
     }
 
     .specimen-name
