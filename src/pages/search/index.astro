@@ -66,10 +66,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         cursor: pointer;
     }
 
+    .search-kinds :global(button:hover),
+    .search-more:hover
+    {
+        background: var(--color-accent-soft);
+    }
+
     .search-kinds :global(button[aria-pressed="true"])
     {
         color: var(--color-surface);
         background: var(--color-accent);
+    }
+
+    .search-kinds :global(button[aria-pressed="true"]:hover)
+    {
+        background: var(--color-accent-strong);
+        border-color: var(--color-accent-strong);
     }
 
     .search-more

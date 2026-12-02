@@ -28,6 +28,8 @@
     /* Links, focus, selection. Glauconite green. */
     --color-accent: #2c6655;
     --color-accent-soft: #dce9e3;
+    /* A filled button under the pointer: the accent, pushed toward the ink. */
+    --color-accent-strong: color-mix(in srgb, var(--color-accent) 80%, var(--color-ink));
 
     /* Disputes and the "disputed" status. Ochre. Semantic, not a second accent. */
     --color-caution: #8a5a0b;
@@ -80,6 +82,8 @@
     --color-header-ink: #eef2ef;
     --color-header-muted: #b9c6bf;
     --color-header-accent: #9fd8c3;
+    /* The header's search button under the pointer. */
+    --color-header-accent-strong: color-mix(in srgb, var(--color-header-accent) 80%, var(--color-header-ink));
     --color-header-border: #7b8f87;
     --color-header-edge: #1f2d29;
     /* Pure white, for the Bluesky and Threads marks in the footer, which both brands allow only

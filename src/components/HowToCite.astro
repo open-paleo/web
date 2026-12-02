@@ -1,4 +1,5 @@
 ---
+import CopyButton from "./CopyButton.astro";
 import type { HowToCite } from "../data/citations.ts";
 
 /**
@@ -25,8 +26,8 @@ const { citation, subject } = Astro.props;
     <p class="citation-text">{citation.before}{citation.italic && <i class="taxon">{citation.italic}</i>}{citation.after}</p>
     <pre class="bibtex" tabindex="0" role="region" aria-label={"BibTeX entry for " + subject}><code>{citation.bibtex}</code></pre>
     <p class="copy-actions" hidden>
-        <button class="copy-button" type="button" data-copy-text={citation.text} data-copied-message="Citation copied.">Copy citation</button>
-        <button class="copy-button" type="button" data-copy-text={citation.bibtex} data-copied-message="BibTeX copied.">Copy BibTeX</button>
+        <CopyButton text={citation.text} label="Copy citation" copiedMessage="Citation copied." />
+        <CopyButton text={citation.bibtex} label="Copy BibTeX" copiedMessage="BibTeX copied." />
         <span class="copy-status" role="status"></span>
     </p>
 </div>
@@ -77,17 +78,6 @@ const { citation, subject } = Astro.props;
     .copy-actions[hidden]
     {
         display: none;
-    }
-
-    .copy-button
-    {
-        padding: var(--space-1) var(--space-4);
-        color: var(--color-accent);
-        background: var(--color-surface);
-        border: 1px solid var(--color-accent);
-        border-radius: var(--radius);
-        font-size: var(--text-interface);
-        cursor: pointer;
     }
 
     .copy-status

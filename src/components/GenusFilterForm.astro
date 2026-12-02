@@ -265,6 +265,12 @@ const { options, total, isCollapsible, introduction, itemNames = { singular: "ge
         cursor: pointer;
     }
 
+    .filter-toggle:hover
+    {
+        background: var(--color-accent-strong);
+        border-color: var(--color-accent-strong);
+    }
+
     /* The chevron turns up when the fields are open. */
     .filter-toggle::after
     {
@@ -304,5 +310,10 @@ const { options, total, isCollapsible, introduction, itemNames = { singular: "ge
         border-radius: var(--radius);
         font-size: var(--text-interface);
         cursor: pointer;
+    }
+
+    .filter-clear:hover
+    {
+        background: var(--color-accent-soft);
     }
 </style>

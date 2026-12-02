@@ -249,6 +249,11 @@ Running text is limited to `--measure` (40rem, about 75 characters of Alegreya a
   the citation box; `--color-border-card` for content cards (the fact panel, species boxes, the
   infobox); `--color-border-control` for text fields, lists to choose from and quiet buttons such
   as the trail's "6 more"; and `--color-accent` for buttons.
+- Every button changes under the pointer: an outlined button (accent text and border on the
+  surface) takes `--color-accent-soft` as its fill, a filled one (or a pressed switch) darkens to
+  `--color-accent-strong` (`--color-header-accent-strong` in the header), and the trail's quiet
+  "6 more" turns accent. Disabled buttons don't change. The copy buttons are one component,
+  `CopyButton.astro`.
 
 ## Components
 

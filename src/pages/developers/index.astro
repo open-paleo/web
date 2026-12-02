@@ -1,4 +1,5 @@
 ---
+import CopyButton from "../../components/CopyButton.astro";
 import HeadingLink from "../../components/HeadingLink.astro";
 import PageSection from "../../components/PageSection.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -230,7 +231,7 @@ const exampleSearchPath = baseUrl + "search/?q=" + encodeURIComponent(exampleGen
                     </p>
                     <pre class="code-block" tabindex="0" role="region" aria-label="Script that fits the frame to the infobox"><code>{resizeCode}</code></pre>
                     <p class="copy-actions" hidden>
-                        <button class="copy-button" type="button" data-copy-text={resizeCode} data-copied-message="Script copied.">Copy script</button>
+                        <CopyButton text={resizeCode} label="Copy script" copiedMessage="Script copied." />
                         <span class="copy-status" role="status"></span>
                     </p>
                 </section>
@@ -444,17 +445,6 @@ const exampleSearchPath = baseUrl + "search/?q=" + encodeURIComponent(exampleGen
     .copy-actions[hidden]
     {
         display: none;
-    }
-
-    .copy-button
-    {
-        padding: var(--space-1) var(--space-4);
-        color: var(--color-accent);
-        background: var(--color-surface);
-        border: 1px solid var(--color-accent);
-        border-radius: var(--radius);
-        font-size: var(--text-interface);
-        cursor: pointer;
     }
 
     .copy-status

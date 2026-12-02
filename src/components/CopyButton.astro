@@ -1,0 +1,45 @@
+---
+/**
+ * Properties of a button that copies some text.
+ */
+type Props = {
+    /**
+     * The text the button copies.
+     */
+    text: string;
+
+    /**
+     * The button's label, naming what it copies: "Copy citation".
+     */
+    label: string;
+
+    /**
+     * The confirmation shown once it has copied, using the label's word: "Citation copied.".
+     */
+    copiedMessage: string;
+};
+
+const { text, label, copiedMessage } = Astro.props;
+---
+
+{/* Goes in a ".copy-actions" element with a ".copy-status" beside it, which
+   src/scripts/copy-buttons.ts shows where the clipboard works and connects. */}
+<button class="copy-button" type="button" data-copy-text={text} data-copied-message={copiedMessage}>{label}</button>
+
+<style>
+    .copy-button
+    {
+        padding: var(--space-1) var(--space-4);
+        color: var(--color-accent);
+        background: var(--color-surface);
+        border: 1px solid var(--color-accent);
+        border-radius: var(--radius);
+        font-size: var(--text-interface);
+        cursor: pointer;
+    }
+
+    .copy-button:hover
+    {
+        background: var(--color-accent-soft);
+    }
+</style>

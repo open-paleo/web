@@ -244,6 +244,11 @@ const licenseOptions = getLicenseOptions();
         cursor: pointer;
     }
 
+    .tracer-button:not(:disabled):hover
+    {
+        background: var(--color-accent-soft);
+    }
+
     /* The file input is visually hidden; its label is the button, and shows its focus. */
     #tracer-file:focus-visible + .tracer-button
     {

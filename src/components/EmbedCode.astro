@@ -1,4 +1,5 @@
 ---
+import CopyButton from "./CopyButton.astro";
 import { embedFrameHeight, embedFrameSectionId, embedFrameWidth } from "../data/embed.ts";
 
 /**
@@ -39,7 +40,7 @@ const documentationPath = import.meta.env.BASE_URL + "developers/#" + embedFrame
         </p>
         <pre class="code-block" tabindex="0" role="region" aria-label={"Embed code for " + genusName}><code>{embedCode}</code></pre>
         <p class="copy-actions" hidden>
-            <button class="copy-button" type="button" data-copy-text={embedCode} data-copied-message="Embed code copied.">Copy embed code</button>
+            <CopyButton text={embedCode} label="Copy embed code" copiedMessage="Embed code copied." />
             <span class="copy-status" role="status"></span>
         </p>
     </div>
@@ -111,17 +112,6 @@ const documentationPath = import.meta.env.BASE_URL + "developers/#" + embedFrame
     .copy-actions[hidden]
     {
         display: none;
-    }
-
-    .copy-button
-    {
-        padding: var(--space-1) var(--space-4);
-        color: var(--color-accent);
-        background: var(--color-surface);
-        border: 1px solid var(--color-accent);
-        border-radius: var(--radius);
-        font-size: var(--text-interface);
-        cursor: pointer;
     }
 
     .copy-status

@@ -90,10 +90,21 @@ const view = JSON.stringify(createGenusMapView(map));
         cursor: pointer;
     }
 
+    .map-views button:hover
+    {
+        background: var(--color-accent-soft);
+    }
+
     .map-views button[aria-pressed="true"]
     {
         color: var(--color-surface);
         background: var(--color-accent);
+    }
+
+    .map-views button[aria-pressed="true"]:hover
+    {
+        background: var(--color-accent-strong);
+        border-color: var(--color-accent-strong);
     }
 
     .place-map
