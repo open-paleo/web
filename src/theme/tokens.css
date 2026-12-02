@@ -19,6 +19,11 @@
     --color-ink: #1d2329;
     --color-muted: #59625d;
     --color-line: #cdd3cc;
+    /* Borders mixed from the line and muted colors, so they follow both in dark mode: the firm
+       border of a content card (the fact panel, species boxes, the infobox), and the darker one
+       of a text field or a list to choose from. */
+    --color-border-card: color-mix(in srgb, var(--color-line) 55%, var(--color-muted));
+    --color-border-control: color-mix(in srgb, var(--color-line) 40%, var(--color-muted));
 
     /* Links, focus, selection. Glauconite green. */
     --color-accent: #2c6655;

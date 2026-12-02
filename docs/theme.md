@@ -245,6 +245,10 @@ Running text is limited to `--measure` (40rem, about 75 characters of Alegreya a
 - Surfaces are flat. Borders and fills mark the few elements that are separate objects (the
   fact panel, species boxes, the dispute note); sections are separated by space and headings, not boxes.
   Radius is 4px on panels and 2px on bars and badges.
+- Borders come in four strengths, quietest first: `--color-line` for rules, pop-ups, code and
+  the citation box; `--color-border-card` for content cards (the fact panel, species boxes, the
+  infobox); `--color-border-control` for text fields, lists to choose from and quiet buttons such
+  as the trail's "6 more"; and `--color-accent` for buttons.
 
 ## Components
 
