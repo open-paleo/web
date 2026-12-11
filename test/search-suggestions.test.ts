@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { createSearchSuggestions } from "../src/data/search-suggestions.ts";
 import { createSiteData } from "../src/data/site-data.ts";
-import { findSuggestions, foldText, prepareSuggestions, scoreName } from "../src/data/suggestion-matching.ts";
+import { findNamedPagePaths, findSuggestions, foldText, prepareSuggestions, scoreName } from "../src/data/suggestion-matching.ts";
 import { createUnitIndex } from "../src/data/units.ts";
 import { readFixture } from "./fixture.ts";
 
@@ -101,4 +101,45 @@ test("rock units are suggested, and a member opens its section on its formation'
     assert.equal(hellCreek?.kind, "unit");
     assert.equal(hellCreek?.path, "unit/hell-creek/");
     assert.equal(brushyBasin?.path, "unit/morrison/#brushy-basin");
+});
+
+test("the name a species was first published under is suggested once, and opens the species", () =>
+{
+    let originalNameCount = 0;
+
+    for (const genus of siteData.genera)
+    {
+        for (const species of genus.record.species)
+        {
+            if (!species.erected_as)
+            {
+                continue;
+            }
+
+            const matches = suggestions.filter((suggestion) => suggestion.name === species.erected_as && suggestion.synonymOf === species.name);
+
+            originalNameCount++;
+            assert.equal(matches.length, 1, species.erected_as);
+            assert.ok(matches[0].path.startsWith("genus/" + genus.slug + "/#"), species.erected_as);
+        }
+    }
+
+    assert.ok(originalNameCount > 0);
+});
+
+test("a query that is exactly a name finds its record's page", () =>
+{
+    assert.deepEqual(findNamedPagePaths("tyrannosaurus bataar", prepared), ["genus/tarbosaurus/"]);
+    assert.deepEqual(findNamedPagePaths("Tyrannosaurus rex", prepared), ["genus/tyrannosaurus/"]);
+    assert.deepEqual(findNamedPagePaths("Brushy Basin Member", prepared), ["unit/morrison/"]);
+    assert.deepEqual(findNamedPagePaths("Tyrannosaurus bat", prepared), []);
+    assert.deepEqual(findNamedPagePaths("", prepared), []);
+
+    for (const genus of siteData.genera)
+    {
+        for (const synonym of genus.record.synonyms ?? [])
+        {
+            assert.ok(findNamedPagePaths(synonym.name, prepared).includes("genus/" + genus.slug + "/"), synonym.name);
+        }
+    }
 });

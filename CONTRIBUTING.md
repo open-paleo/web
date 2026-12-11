@@ -616,10 +616,16 @@ const { dispute, question } = Astro.props;
   queries before making it
 - **A query that is exactly a stage or period name puts its page first.** Weighting cannot do
   it: hundreds of reference titles contain "Jurassic", which ranked the Jurassic page 15th
+- **A query that is exactly a record's name puts its page first**, whether the name is the
+  record's own, a synonym, or the name one of its species was first published under
+  (`findNamedPagePaths()` in `src/data/suggestion-matching.ts`, on the names in
+  `search/suggestions.json`). The index has every such name, but "Tyrannosaurus bataar" ranked
+  the Tyrannosaurus page above the Tarbosaurus page, and a synonym in a reference's title ranked
+  the reference above the genus. The page is moved only if it is among the first 20 results
 - **The header and home page search fields suggest names as the reader types**
   (`src/scripts/search-suggestions.ts`, on the shared combobox in `src/scripts/name-combobox.ts`,
   which the Tree and References pages' find fields also use), from `search/suggestions.json`: every genus, species,
-  clade and synonym with its page, built by `src/data/search-suggestions.ts` and matched by
+  clade and synonym with its page, and the name each species was first published under, built by `src/data/search-suggestions.ts` and matched by
   `src/data/suggestion-matching.ts` (case and accents ignored; a whole name, then the start of the
   name, then the start of a later word, then anywhere). The list loads the first time a field is
   used. The fields follow the WAI-ARIA combobox pattern; without JavaScript they submit to the

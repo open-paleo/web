@@ -40,8 +40,8 @@ const startScore = 3;
 const wordStartScore = 2;
 const containsScore = 1;
 
-// At equal scores, records come before synonyms, and genera first.
-const kindOrder: Array<SuggestionKind> = ["genus", "clade", "species", "unit", "genus-synonym", "species-synonym", "clade-synonym", "reference"];
+// At equal scores, records come before synonyms and original names, and genera first.
+const kindOrder: Array<SuggestionKind> = ["genus", "clade", "species", "unit", "genus-synonym", "species-synonym", "original-name", "clade-synonym", "reference"];
 
 /**
  * Fold text for matching: lowercase, without accents, and with punctuation other than hyphens
@@ -180,4 +180,44 @@ export function findSuggestions(query: string, suggestions: Array<PreparedSugges
     }
 
     return best;
+}
+
+/**
+ * Find the pages whose record has exactly the name the reader typed, case and accents ignored:
+ * the record's own name, a synonym, or the name a species was first published under. A species
+ * gives its genus's page, and a member or bed its unit's page.
+ *
+ * @param query - What the reader typed.
+ * @param suggestions - Every suggestion, prepared.
+ * @returns The pages' paths below the site's base, each once, records before synonyms.
+ */
+export function findNamedPagePaths(query: string, suggestions: Array<PreparedSuggestion>): Array<string>
+{
+    const foldedQuery = foldText(query);
+    const matches = new Array<ScoredSuggestion>();
+
+    for (const prepared of suggestions)
+    {
+        // A name with keywords is folded together with them, so its own name is folded again.
+        if (foldedQuery !== "" && prepared.foldedName.startsWith(foldedQuery) && foldText(prepared.suggestion.name) === foldedQuery)
+        {
+            matches.push({ suggestion: prepared.suggestion, score: exactScore });
+        }
+    }
+
+    matches.sort(compareMatches);
+
+    const paths = new Array<string>();
+
+    for (const match of matches)
+    {
+        const pagePath = match.suggestion.path.split("#")[0];
+
+        if (!paths.includes(pagePath))
+        {
+            paths.push(pagePath);
+        }
+    }
+
+    return paths;
 }

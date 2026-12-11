@@ -2,6 +2,10 @@
 // dist/pagefind/. The header's search field drives it: the page reads the query from the
 // address, runs it, and runs it again as the field changes.
 
+import type { SearchSuggestion } from "../data/search-suggestions.ts";
+import type { PreparedSuggestion } from "../data/suggestion-matching.ts";
+import { findNamedPagePaths, prepareSuggestions } from "../data/suggestion-matching.ts";
+
 /**
  * The parts of Pagefind's browser module this script uses.
  */
@@ -208,6 +212,7 @@ const timePageCandidates = 3;
 
 let currentResults = new Array<PagefindResult>();
 let shownCount = 0;
+let loadingNames: Promise<Array<PreparedSuggestion>> | undefined;
 
 /**
  * Find the elements the script fills in.
@@ -396,6 +401,84 @@ function moveResultFirst(results: Array<PagefindResult>, first: PagefindResult):
 }
 
 /**
+ * Fetch the names the search fields suggest, or none when the list can't be read.
+ *
+ * @returns The names, prepared for matching.
+ */
+async function fetchNames(): Promise<Array<PreparedSuggestion>>
+{
+    try
+    {
+        const response = await fetch(import.meta.env.BASE_URL + "search/suggestions.json");
+
+        return prepareSuggestions(await response.json() as Array<SearchSuggestion>);
+    }
+    catch
+    {
+        return [];
+    }
+}
+
+/**
+ * Load the names, once for the page.
+ *
+ * @returns The names, prepared for matching.
+ */
+async function loadNames(): Promise<Array<PreparedSuggestion>>
+{
+    loadingNames ??= fetchNames();
+
+    return await loadingNames;
+}
+
+/**
+ * Find the results for the pages whose record has exactly the query as its name, as a synonym, or
+ * as the name one of its species was first published under. Other pages can outrank it: a
+ * reference whose title has the synonym, or for "Tyrannosaurus bataar", the Tyrannosaurus page
+ * above the Tarbosaurus page. A reader typing a name most likely wants the record that has it.
+ *
+ * @param term - The query.
+ * @param results - The results, best first.
+ * @returns The results for those pages, in the order they go at the top; any that are not on the
+ * first page of results are left where they are.
+ */
+async function findNamedPages(term: string, results: Array<PagefindResult>): Promise<Array<PagefindResult>>
+{
+    const paths = findNamedPagePaths(term, await loadNames());
+    const named = new Array<PagefindResult>();
+
+    if (paths.length === 0)
+    {
+        return named;
+    }
+
+    const candidates = results.slice(0, resultsPerPage);
+    const loads = new Array<Promise<PagefindResultData>>();
+
+    for (const candidate of candidates)
+    {
+        loads.push(candidate.data());
+    }
+
+    const details = await Promise.all(loads);
+
+    for (const path of paths)
+    {
+        const address = import.meta.env.BASE_URL + path;
+
+        for (let index = 0; index < details.length; index++)
+        {
+            if (details[index].url === address)
+            {
+                named.push(candidates[index]);
+            }
+        }
+    }
+
+    return named;
+}
+
+/**
  * Draw the kind filter buttons with their counts for the current query.
  *
  * @param elements - The page elements.
@@ -489,8 +572,16 @@ async function runSearch(elements: SearchElements): Promise<void>
     const total = sumCounts(kindCounts);
 
     const timePage = await findTimePageNamed(term);
+    const namedPages = await findNamedPages(term, response.results);
+    let results = response.results;
 
-    currentResults = timePage ? moveResultFirst(response.results, timePage) : response.results;
+    // Moved first one at a time, so the last moved ends up on top: go through them backwards.
+    for (let index = namedPages.length - 1; index >= 0; index--)
+    {
+        results = moveResultFirst(results, namedPages[index]);
+    }
+
+    currentResults = timePage ? moveResultFirst(results, timePage) : results;
     shownCount = 0;
     elements.list.replaceChildren();
     renderKindChoices(elements, kindCounts, total);

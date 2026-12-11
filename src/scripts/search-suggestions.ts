@@ -29,7 +29,8 @@ async function loadSuggestions(): Promise<Array<PreparedSuggestion>>
 
 /**
  * Build the note beside a suggested name: what it names ("Genus (Osborn, 1905)", "Species",
- * "Clade"), or for a synonym, the name it is a synonym of.
+ * "Clade"), for a synonym, the name it is a synonym of, or for the name a species was first
+ * published under, the species' name today.
  *
  * @param suggestion - The suggestion.
  * @returns The note.
@@ -43,7 +44,7 @@ function createNote(suggestion: SearchSuggestion): HTMLElement
         const related = document.createElement(suggestion.kind === "clade-synonym" ? "span" : "i");
 
         related.textContent = suggestion.synonymOf;
-        note.append("Synonym of ", related);
+        note.append(suggestion.kind === "original-name" ? "Original name of " : "Synonym of ", related);
     }
     else if (suggestion.kind === "genus")
     {

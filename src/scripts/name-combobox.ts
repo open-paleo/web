@@ -122,8 +122,9 @@ type NameCombobox = {
     settings: NameComboboxSettings;
 };
 
-// The kinds of name set in italic: genera and species, and their synonyms.
-const italicKinds: Array<SuggestionKind> = ["genus", "species", "genus-synonym", "species-synonym"];
+// The kinds of name set in italic: genera and species, their synonyms, and the names species
+// were first published under.
+const italicKinds: Array<SuggestionKind> = ["genus", "species", "genus-synonym", "species-synonym", "original-name"];
 
 /**
  * Report whether a suggestion's name is set in italic: genus and species names and their
