@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { formatGenusCount, formatQuotes } from "../data/format.ts";
 import { countGeneraByStage, countMajorGroupGenera, describeRecentYears, findRecentNames, getMajorGroups } from "../data/home.ts";
 import { getSiteData } from "../data/site-data.ts";
+import { createWebsiteStructuredData } from "../data/structured-data.ts";
 import { createPagePath } from "../data/urls.ts";
 
 const siteData = getSiteData();
@@ -26,9 +27,11 @@ const groups = getMajorGroups(siteData);
 const dataRepository = "https://github.com/open-paleo/data";
 const firstStage = stages[0];
 const lastStage = stages[stages.length - 1];
+// Its addresses are absolute, so it's written only when the site's address is known.
+const structuredData = Astro.site ? createWebsiteStructuredData(new URL(baseUrl, Astro.site)) : undefined;
 ---
 
-<BaseLayout description="Open Paleo is a free, community-built dataset of fossil genera and clades, such as dinosaurs, with every value taken from published research.">
+<BaseLayout description="Open Paleo is a free, community-built dataset of fossil genera and clades, such as dinosaurs, with every value taken from published research." structuredData={structuredData}>
     <div class="home">
         <section class="home-opening" aria-labelledby="home-title">
             <h1 id="home-title">Open Paleo</h1>

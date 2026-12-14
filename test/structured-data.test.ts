@@ -5,7 +5,7 @@ import type { DatasetFile } from "../src/data/indexes.ts";
 import type { GenusEntry } from "../src/data/site-data.ts";
 import { createSiteData } from "../src/data/site-data.ts";
 import type { StructuredData } from "../src/data/structured-data.ts";
-import { createCladeStructuredData, createDatasetStructuredData, createGenusStructuredData, writeJsonLd } from "../src/data/structured-data.ts";
+import { createCladeStructuredData, createDatasetStructuredData, createGenusStructuredData, createWebsiteStructuredData, writeJsonLd } from "../src/data/structured-data.ts";
 import { createSlug } from "../src/data/slugs.ts";
 import { createPageUrl } from "../src/data/urls.ts";
 import { readFixture } from "./fixture.ts";
@@ -272,6 +272,17 @@ test("the dataset gives its release, license and every file", () =>
     assert.equal(data.distribution[0].contentUrl, "https://github.com/open-paleo/data/raw/" + dataset._metadata.version + "/dist/open-paleo.json");
     assert.equal(data.distribution[0].encodingFormat, "application/json");
     assert.equal(data.distribution[1].encodingFormat, undefined);
+});
+
+test("the website gives its name, its domain as the last other name, and its address", () =>
+{
+    assert.deepEqual(readJsonLd(createWebsiteStructuredData(siteUrl)), {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Open Paleo",
+        alternateName: ["OpenPaleo", "open-paleo.org"],
+        url: "https://open-paleo.org/",
+    });
 });
 
 test("writeJsonLd escapes text that would end the script element", () =>

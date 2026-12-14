@@ -1,4 +1,4 @@
-import type { DataDownload, Dataset, Taxon, Thing, WithContext } from "schema-dts";
+import type { DataDownload, Dataset, Taxon, Thing, WebSite, WithContext } from "schema-dts";
 
 import { createDatasetCitation, createReleaseDownloadUrl, dataRepositoryUrl } from "./citations.ts";
 import type { Clade, CladeRanks, Identifier, Metadata, Species, Synonym } from "./dataset.ts";
@@ -12,8 +12,9 @@ import { createPageUrl } from "./urls.ts";
 
 // Structured data describes a page's subject to search engines and linked-data crawlers, as
 // schema.org JSON-LD in the page's head. Genus and clade pages describe their taxon, following
-// the Bioschemas Taxon profile where the dataset has what it requires, and the Data page
-// describes the dataset, which Google Dataset Search reads.
+// the Bioschemas Taxon profile where the dataset has what it requires, the Data page describes
+// the dataset, which Google Dataset Search reads, and the home page describes the site, which
+// Google Search reads for the name it shows above each result.
 
 /**
  * One page's structured data: a schema.org item with its context, ready to write as JSON-LD.
@@ -405,6 +406,25 @@ export function createDatasetStructuredData(metadata: Metadata, files: Array<Dat
         creator: { "@type": "Organization", name: metadata.attribution, url: "https://github.com/open-paleo" },
         creditText: createDatasetCitation(metadata).text,
         distribution: downloads,
+    };
+}
+
+/**
+ * Create the home page's structured data: the site's name, for search engines that show one with
+ * each result. The site's domain comes last among the other names, which is how Google asks for
+ * the fallback to use when it accepts none of the others.
+ *
+ * @param siteUrl - The site's address with its base path.
+ * @returns The structured data.
+ */
+export function createWebsiteStructuredData(siteUrl: URL): WithContext<WebSite>
+{
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Open Paleo",
+        alternateName: ["OpenPaleo", siteUrl.hostname],
+        url: siteUrl.href,
     };
 }
 

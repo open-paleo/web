@@ -4,6 +4,13 @@ The site is published continuously from `main`, so changes are grouped by the da
 live, newest first. Add to today's section, creating it if needed. The data the site shows has
 its own changelog in [open-paleo/data](https://github.com/open-paleo/data).
 
+## 2026-12-14
+
+### Added
+
+- The home page gives the site's name in its structured data, so Google Search can label results
+  "Open Paleo" where it has been showing the domain
+
 ## 2026-12-01
 
 ### Added

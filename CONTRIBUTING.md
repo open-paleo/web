@@ -153,7 +153,7 @@ files.
 | `genus-map.ts`, `site-map.ts`, `map-shapes.ts`, `map-geometry.ts` | The genus maps, the Map page, and the region and country outlines |
 | `citations.ts`, `feed.ts` | Citations of the dataset and its records, the links to a release's tag, files and commit in open-paleo/data, and the feed of new genera |
 | `licenses.ts` | Every work by others the site serves or the repository holds, with its license, for the Licenses page and the built folders' `LICENSE.txt` |
-| `structured-data.ts` | The schema.org JSON-LD in the head of genus, clade and Data pages (see "Structured data" below) |
+| `structured-data.ts` | The schema.org JSON-LD in the head of genus, clade and Data pages and the home page (see "Structured data" below) |
 | `preview-image.ts` | Each genus page's link preview image: its time scale with the genus's age marked, its path and its description (see "Link preview images" below) |
 | `embed.ts`, `embed-message.ts` | What a genus's infobox shows, the code other sites use to embed it, and the height message it sends them (see "Infoboxes" below) |
 | `news.ts`, `news-collection.ts` | The news posts: reading them (`getNewsPosts()`), their order, excerpts, dates, feed and the list the News page's find field searches (see "News posts" below) |
@@ -205,8 +205,8 @@ Tests never use invented records.
 
 ### Structured data
 
-Genus, clade and Data pages describe their subject as schema.org JSON-LD, which
-`BaseLayout.astro` writes into the head from its `structuredData` property:
+Genus, clade and Data pages and the home page describe their subject as schema.org JSON-LD,
+which `BaseLayout.astro` writes into the head from its `structuredData` property:
 
 - **Genus pages** follow the [Bioschemas Taxon profile](https://bioschemas.org/profiles/Taxon/1.0-RELEASE):
   the genus with its rank, parent clade, species (as its children, addressed by their section
@@ -218,6 +218,10 @@ Genus, clade and Data pages describe their subject as schema.org JSON-LD, which
   from other taxa carry their rank too
 - **The Data page** describes the dataset for Google Dataset Search: release, license, citation
   and every file as a download
+- **The home page** gives the site's name, which
+  [Google Search](https://developers.google.com/search/docs/appearance/site-names) shows above
+  each result. Google reads it only from the home page, and may show the domain when it has no
+  name it trusts
 
 The types come from [`schema-dts`](https://www.npmjs.com/package/schema-dts), which is only type
 declarations. JSON-LD addresses must be absolute, so, like the canonical link, it is written
