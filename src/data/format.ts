@@ -20,21 +20,30 @@ export type CitationParts = {
     title: string;
 
     /**
-     * Journal, book or series the work appeared in; displayed in italics. Empty when there is
-     * none.
+     * What follows the title: a period, or nothing when the title ends in a question mark or
+     * an exclamation mark.
+     */
+    titleEnd: string;
+
+    /**
+     * Journal, book or series the work appeared in. Empty when there is none.
      */
     container: string;
 
     /**
-     * Volume, issue and pages or article number: "21(14): 259-265". Empty when there are
-     * none.
+     * Series of a chapter's book or of a journal ("Museum of Northern Arizona Bulletin",
+     * "Supplement 57"). Empty when there is none, and for a book in a series, whose series is its
+     * container.
      */
-    location: string;
+    series: string;
 
     /**
-     * Publisher, or the degree and school of a thesis. Empty when there is none.
+     * The rest of the citation after the title, each sentence with its leading space and its
+     * period: " *Journal*, new series, 111: 1-173.", " In *Book*, pp. 371-378. *Series* 60.", then
+     * the publisher or a thesis's degree and school. Empty when the reference records none of
+     * them.
      */
-    publisher: string;
+    source: Array<CitationText>;
 
     /**
      * Digital object identifier, without a resolver prefix. Empty when there is none.
@@ -45,6 +54,21 @@ export type CitationParts = {
      * Web address of the work when it has no DOI. Empty when there is none.
      */
     url: string;
+};
+
+/**
+ * A run of citation text, set in italics (the title of a journal, book or series) or in roman.
+ */
+export type CitationText = {
+    /**
+     * The text, with any spaces and punctuation around it.
+     */
+    text: string;
+
+    /**
+     * Whether the text is set in italics.
+     */
+    italic: boolean;
 };
 
 /**
@@ -380,6 +404,202 @@ function trimFinalPeriod(title: string): string
 }
 
 /**
+ * Get the period that closes a sentence of a citation, unless the sentence already ends in
+ * one, or in a question mark or an exclamation mark ("Australia's oldest dinosaur?", "20 pp.", or a
+ * publisher's "and Co.").
+ *
+ * @param text - The sentence, or its last run of text.
+ * @returns A period, or an empty string.
+ */
+export function getSentenceEnd(text: string): string
+{
+    return /[.?!]$/.test(text) ? "" : ".";
+}
+
+/**
+ * Format the volume and issue of a work: "21(14)", "60", or "(3)" for an issue alone.
+ *
+ * @param reference - The reference.
+ * @returns The numbering, or an empty string.
+ */
+function formatNumbering(reference: Reference): string
+{
+    const volume = reference.volume ?? "";
+
+    return reference.issue ? volume + "(" + reference.issue + ")" : volume;
+}
+
+/**
+ * Join a work's numbering to its pages: a colon before a page range ("552: 1-101"), a comma
+ * before a page count ("93, 200 pp").
+ *
+ * @param numbering - The volume and issue, or a journal's series and volume.
+ * @param pages - The pages or article number.
+ * @returns The joined text, or whichever of the two is not empty.
+ */
+function joinPages(numbering: string, pages: string): string
+{
+    if (numbering === "" || pages === "")
+    {
+        return numbering + pages;
+    }
+
+    const separator = /\bpp\.?$/.test(pages) ? ", " : ": ";
+
+    return numbering + separator + pages;
+}
+
+/**
+ * Format the pages of a chapter for the sentence that names its book: "pp. 371-378", "p. 670",
+ * or a page count ("81 pp") as it is.
+ *
+ * @param pages - The pages.
+ * @returns The pages with their label.
+ */
+function formatChapterPages(pages: string): string
+{
+    if (/\bpp\.?$/.test(pages))
+    {
+        return pages;
+    }
+
+    return (/[-–,]/.test(pages) ? "pp. " : "p. ") + pages;
+}
+
+/**
+ * Add one sentence to the text of a citation: a leading space, its runs of text and the period
+ * that closes it.
+ *
+ * @param source - The citation's text so far, added to in place.
+ * @param sentence - The sentence's runs of text, in order; none of them empty.
+ */
+function appendSentence(source: Array<CitationText>, sentence: Array<CitationText>): void
+{
+    if (sentence.length === 0)
+    {
+        return;
+    }
+
+    source.push({ text: " ", italic: false });
+
+    for (const run of sentence)
+    {
+        source.push(run);
+    }
+
+    source.push({ text: getSentenceEnd(sentence[sentence.length - 1].text), italic: false });
+}
+
+/**
+ * Create the sentence that says where a journal article appeared: "*Journal* 21(14): 259-265",
+ * or with the journal's series, "*Journal*, new series, 111: 1-173" and
+ * "*Journal*, Supplement 57: 191-200".
+ *
+ * @param journal - The journal.
+ * @param reference - The reference.
+ * @returns The sentence's runs of text.
+ */
+function createJournalSentence(journal: string, reference: Reference): Array<CitationText>
+{
+    const sentence: Array<CitationText> = [{ text: formatQuotes(journal), italic: true }];
+    let numbering = formatNumbering(reference);
+
+    if (reference.series)
+    {
+        numbering = numbering === "" ? reference.series : reference.series + ", " + numbering;
+    }
+
+    const location = joinPages(numbering, reference.pages ?? reference.article_number ?? "");
+
+    if (location !== "")
+    {
+        sentence.push({ text: (reference.series ? ", " : " ") + formatQuotes(location), italic: false });
+    }
+
+    return sentence;
+}
+
+/**
+ * Create the sentences that say where a chapter appeared: "In *Book*, pp. 371-378", then, for
+ * a book in a series, the series and its number: "*Museum of Northern Arizona Bulletin* 60".
+ * Without a series, a volume is the book's own: "In *Book* 14, pp. 1-87".
+ *
+ * @param book - The book.
+ * @param reference - The reference.
+ * @returns The sentences' runs of text, in order.
+ */
+function createChapterSentences(book: string, reference: Reference): Array<Array<CitationText>>
+{
+    const bookSentence: Array<CitationText> = [
+        { text: "In ", italic: false },
+        { text: formatQuotes(book), italic: true },
+    ];
+    const numbering = formatNumbering(reference);
+    let after = "";
+
+    if (!reference.series && numbering !== "")
+    {
+        after += " " + numbering;
+    }
+
+    if (reference.pages)
+    {
+        after += ", " + formatChapterPages(reference.pages);
+    }
+
+    if (after !== "")
+    {
+        bookSentence.push({ text: formatQuotes(after), italic: false });
+    }
+
+    const sentences = [bookSentence];
+
+    if (reference.series)
+    {
+        const seriesSentence: Array<CitationText> = [{ text: formatQuotes(reference.series), italic: true }];
+
+        if (numbering !== "")
+        {
+            seriesSentence.push({ text: " " + numbering, italic: false });
+        }
+
+        sentences.push(seriesSentence);
+    }
+
+    return sentences;
+}
+
+/**
+ * Create the sentence that says where any other work appeared: a book in a series and its
+ * number, "*U.S. Geological Survey Professional Paper* 552: 1-101" or
+ * "*Geological Survey of Canada Memoir* 93, 200 pp"; or the volume and pages alone.
+ *
+ * @param reference - The reference.
+ * @returns The sentence's runs of text; none when the reference records neither.
+ */
+function createSeriesSentence(reference: Reference): Array<CitationText>
+{
+    const sentence = new Array<CitationText>();
+    const location = joinPages(formatNumbering(reference), reference.pages ?? reference.article_number ?? "");
+
+    if (reference.series)
+    {
+        sentence.push({ text: formatQuotes(reference.series), italic: true });
+
+        if (location !== "")
+        {
+            sentence.push({ text: " " + formatQuotes(location), italic: false });
+        }
+    }
+    else if (location !== "")
+    {
+        sentence.push({ text: formatQuotes(location), italic: false });
+    }
+
+    return sentence;
+}
+
+/**
  * Break a reference into the parts a full citation displays.
  *
  * @param reference - The reference.
@@ -387,22 +607,24 @@ function trimFinalPeriod(title: string): string
  */
 export function createCitationParts(reference: Reference): CitationParts
 {
-    // Where the work appeared: a journal, or a chapter's book, or a book's series.
-    const container = reference.journal ?? reference.book ?? reference.series ?? "";
+    const title = formatQuotes(trimFinalPeriod(reference.title ?? ""));
+    const source = new Array<CitationText>();
 
-    // Volume, issue and pages: "21(14): 259-265", "7: 1-138", "e7288".
-    let location = reference.volume ?? "";
-
-    if (reference.issue)
+    // Where the work appeared: a journal, a chapter's book and its series, or a book's series.
+    if (reference.journal)
     {
-        location += "(" + reference.issue + ")";
+        appendSentence(source, createJournalSentence(reference.journal, reference));
     }
-
-    const pages = reference.pages ?? reference.article_number;
-
-    if (pages)
+    else if (reference.book)
     {
-        location = location === "" ? pages : location + ": " + pages;
+        for (const sentence of createChapterSentences(reference.book, reference))
+        {
+            appendSentence(source, sentence);
+        }
+    }
+    else
+    {
+        appendSentence(source, createSeriesSentence(reference));
     }
 
     // A thesis names its degree and school in place of a publisher.
@@ -415,13 +637,19 @@ export function createCitationParts(reference: Reference): CitationParts
         publisher = reference.school ? degree + ", " + reference.school : degree;
     }
 
+    if (publisher !== "")
+    {
+        appendSentence(source, [{ text: formatQuotes(publisher), italic: false }]);
+    }
+
     return {
         authors: formatQuotes(reference.authors ?? ""),
         year: reference.year === undefined ? "n.d." : String(reference.year),
-        title: formatQuotes(trimFinalPeriod(reference.title ?? "")),
-        container: formatQuotes(container),
-        location,
-        publisher: formatQuotes(publisher),
+        title,
+        titleEnd: getSentenceEnd(title),
+        container: formatQuotes(reference.journal ?? reference.book ?? reference.series ?? ""),
+        series: reference.journal || reference.book ? formatQuotes(reference.series ?? "") : "",
+        source,
         doi: reference.doi ?? "",
         url: reference.doi ? "" : reference.url ?? "",
     };

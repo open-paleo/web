@@ -116,6 +116,12 @@ const pageDescription = (parts.title ? parts.title + ", " + byline : capitalizeF
                         <dd><i>{parts.container}</i></dd>
                     </>
                 )}
+                {parts.series && (
+                    <>
+                        <dt>Series</dt>
+                        <dd>{reference.journal ? parts.series : <i>{parts.series}</i>}</dd>
+                    </>
+                )}
                 {parts.doi && (
                     <>
                         <dt>DOI</dt>

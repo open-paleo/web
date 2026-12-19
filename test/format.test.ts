@@ -1,6 +1,7 @@
 import * as assert from "node:assert/strict";
 import { test } from "node:test";
 
+import type { CitationParts } from "../src/data/format.ts";
 import {
     bindAbbreviatedGenus,
     createCitationParts,
@@ -34,6 +35,24 @@ import {
 } from "../src/data/format.ts";
 import { createSiteData } from "../src/data/site-data.ts";
 import { readFixture } from "./fixture.ts";
+
+/**
+ * Write the text of a citation after its title, with each italic run between asterisks.
+ *
+ * @param parts - The citation's parts.
+ * @returns The text: " *Journal* 21(14): 259-265."
+ */
+function getSourceText(parts: CitationParts): string
+{
+    let text = "";
+
+    for (const run of parts.source)
+    {
+        text += run.italic ? "*" + run.text + "*" : run.text;
+    }
+
+    return text;
+}
 
 test("getSurnames reads the reference store's author format", () =>
 {
@@ -119,7 +138,7 @@ test("createCitationParts assembles journal volume, issue and pages", () =>
     });
 
     assert.equal(parts.container, "Bulletin of the American Museum of Natural History");
-    assert.equal(parts.location, "21(14): 259-265");
+    assert.equal(getSourceText(parts), " *Bulletin of the American Museum of Natural History* 21(14): 259-265.");
     assert.equal(parts.doi, "10.5281/zenodo.814935");
     assert.equal(parts.url, "");
 });
@@ -135,8 +154,110 @@ test("createCitationParts names a thesis's degree and school", () =>
         school: "University of Kansas",
     });
 
-    assert.equal(parts.publisher, "Doctoral thesis, University of Kansas");
+    assert.equal(getSourceText(parts), " Doctoral thesis, University of Kansas.");
     assert.equal(parts.title, "Late Triassic stratigraphy");
+    assert.equal(parts.titleEnd, ".");
+});
+
+// The references below are copied from the dataset, open-paleo/data 167b60b35.
+
+test("createCitationParts puts a journal's series before its volume", () =>
+{
+    const parts = createCitationParts({
+        id: "douvillé1881a",
+        authors: "Douvillé, H.",
+        year: 1881,
+        title: "Note sur la partie moyenne du terrain jurassique dans le bassin de Paris et sur le terrain corallien en particulier [Note on the middle part of the Jurassic in the Paris Basin, and on the Corallian in particular]",
+        journal: "Bulletin de la Société géologique de France",
+        series: "série 3",
+        volume: "9",
+        pages: "439-474",
+    });
+
+    assert.equal(getSourceText(parts), " *Bulletin de la Société géologique de France*, série 3, 9: 439-474.");
+    assert.equal(parts.series, "série 3");
+});
+
+test("createCitationParts gives a journal's series as its number when there is no volume", () =>
+{
+    const parts = createCitationParts({
+        id: "vickers-rich1999a",
+        authors: "Vickers-Rich, P.; Rich, T. H.; McNamara, G. C.; Milner, A.",
+        year: 1999,
+        title: "Is Agrosaurus macgillivrayi Australia's oldest dinosaur?",
+        journal: "Records of the Western Australian Museum",
+        series: "Supplement 57",
+        pages: "191-200",
+    });
+
+    assert.equal(getSourceText(parts), " *Records of the Western Australian Museum*, Supplement 57: 191-200.");
+    assert.equal(parts.titleEnd, "");
+});
+
+test("createCitationParts names a chapter's book, then its series and the series number", () =>
+{
+    const parts = createCitationParts({
+        id: "bandyopadhyay1996a",
+        authors: "Bandyopadhyay, S.; Roychowdhury, T. K.",
+        year: 1996,
+        title: "Beginning of the continental Jurassic in India: a palaeontological approach",
+        book: "The Continental Jurassic (Morales, M., ed.)",
+        series: "Museum of Northern Arizona Bulletin",
+        volume: "60",
+        pages: "371-378",
+    });
+
+    assert.equal(getSourceText(parts), " In *The Continental Jurassic (Morales, M., ed.)*, pp. 371-378. *Museum of Northern Arizona Bulletin* 60.");
+    assert.equal(parts.container, "The Continental Jurassic (Morales, M., ed.)");
+    assert.equal(parts.series, "Museum of Northern Arizona Bulletin");
+});
+
+test("createCitationParts gives a chapter's volume to its book when there is no series", () =>
+{
+    const parts = createCitationParts({
+        id: "steel1970a",
+        authors: "Steel, R.",
+        year: 1970,
+        title: "Saurischia",
+        book: "Handbuch der Paläoherpetologie",
+        volume: "14",
+        pages: "1-87",
+    });
+
+    assert.equal(getSourceText(parts), " In *Handbuch der Paläoherpetologie* 14, pp. 1-87.");
+});
+
+test("createCitationParts sets a page count after a comma", () =>
+{
+    const parts = createCitationParts({
+        id: "dowling1917a",
+        authors: "Dowling, D. B.",
+        year: 1917,
+        title: "The Southern Plains of Alberta",
+        series: "Geological Survey of Canada Memoir",
+        publisher: "Government Printing Bureau, Ottawa",
+        volume: "93",
+        pages: "200 pp",
+    });
+
+    assert.equal(getSourceText(parts), " *Geological Survey of Canada Memoir* 93, 200 pp. Government Printing Bureau, Ottawa.");
+    assert.equal(parts.container, "Geological Survey of Canada Memoir");
+    assert.equal(parts.series, "");
+});
+
+test("createCitationParts adds no second period after a page count that ends in one", () =>
+{
+    const parts = createCitationParts({
+        id: "casamiquela1983a",
+        authors: "Casamiquela, R. M.; Miolano, A. O.",
+        year: 1983,
+        title: "Hallazgo de vertebrados en la Sierra de los Morados en Talacasto, San Juan [Discovery of vertebrates in the Sierra de los Morados at Talacasto, San Juan]",
+        series: "Publicación Interna",
+        publisher: "Universidad Nacional de San Juan, Facultad de Filosofía, Humanidades y Artes",
+        pages: "20 pp.",
+    });
+
+    assert.equal(getSourceText(parts), " *Publicación Interna* 20 pp. Universidad Nacional de San Juan, Facultad de Filosofía, Humanidades y Artes.");
 });
 
 test("getIdentifierUrl links each outside database", () =>
@@ -234,7 +355,7 @@ test("formatThesisKind names a thesis by its degree, with the apostrophe in Mast
     assert.equal(formatThesisKind("masters"), "Master’s thesis");
     assert.equal(formatThesisKind("habilitation"), "Habilitation thesis");
     assert.equal(formatThesisKind("dissertation-abstract"), "Dissertation abstract");
-    assert.equal(createCitationParts({ id: "g", thesis: "masters", school: "University of Alberta" }).publisher, "Master’s thesis, University of Alberta");
+    assert.equal(getSourceText(createCitationParts({ id: "g", thesis: "masters", school: "University of Alberta" })), " Master’s thesis, University of Alberta.");
 });
 
 test("joinWithAnd joins a list as a sentence does", () =>

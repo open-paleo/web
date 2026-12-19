@@ -4,6 +4,25 @@ The site is published continuously from `main`, so changes are grouped by the da
 live, newest first. Add to today's section, creating it if needed. The data the site shows has
 its own changelog in [open-paleo/data](https://github.com/open-paleo/data).
 
+## 2026-12-19
+
+### Changed
+
+- Citations of book chapters read "In *Book*, pp. 371-378.", and a chapter in a numbered series
+  names the series and its number after the pages: "*Museum of Northern Arizona Bulletin* 60."
+  Reference pages list a chapter's or journal's series with the book or journal
+- A page count follows a series number after a comma: "*Geological Survey of Canada Memoir* 93,
+  200 pp."
+
+### Fixed
+
+- Citations of articles in a journal's series give the series before the volume ("new series,
+  111: 1-173"), and those with no volume give the series as the number; both dropped it before
+- A chapter's series number no longer appears beside its book as though it were the book's
+  volume
+- No second period follows a title that ends in a question mark or an exclamation mark, a page
+  count such as "20 pp." or a publisher ending in "Co."
+
 ## 2026-12-14
 
 ### Added
